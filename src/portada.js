@@ -7,9 +7,19 @@ const hero = $('.hero'), cv = $('#film'), cx = cv.getContext('2d', { alpha: fals
 let listo = false; export const soltar = () => { listo = true; };
 let set = tall.matches ? 'm' : 'd', imgs = [], cur = still ? BUILT : 0, goal = null, intro = !still, dirty = true, visible = true;
 
-function load(i) {
-  const own = imgs;
-  return own[i] ??= fetch(`f/${set}/${String(i).padStart(3, '0')}.webp`).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(x => { own[i].blob = x; dirty = true; }).catch(() => { own[i] = undefined; });
+/** Lee un paquete de cuadros (ver cuadros.mjs) y los va entregando conforme llegan. */
+async function paquete(n, own, aviso) {
+  for (let intento = 1; intento <= 4 && own === imgs; intento++) try {
+    const r = await fetch(`f/${set}${n}.bin`); if (!r.ok) throw r.status;
+    const rd = r.body.getReader(); let buf = new Uint8Array(0), cab = null, k = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (own !== imgs) { rd.cancel(); return; }
+      if (value) { const b = new Uint8Array(buf.length + value.length); b.set(buf); b.set(value, buf.length); buf = b; }
+      if (!cab && buf.length >= 4) { const v = new DataView(buf.buffer), c = v.getUint32(0, true), fin = 4 + 6 * c; if (buf.length >= fin) { cab = Array.from({ length: c }, (_, i) => [v.getUint16(4 + 6 * i, true), v.getUint32(6 + 6 * i, true)]); buf = buf.slice(fin); } }
+      let o = 0; while (cab && k < cab.length && buf.length - o >= cab[k][1]) { const [i, l] = cab[k++]; own[i] = { blob: new Blob([buf.subarray(o, o + l)], { type: 'image/webp' }) }; o += l; dirty = true; if (k === 6) aviso?.(); }
+      if (o) buf = buf.slice(o); if (done) { if (!cab || k < cab.length) throw 'incompleto'; return; }
+    }
+  } catch { await new Promise(ok => setTimeout(ok, 700 * intento)); }
 }
 // Solo se guardan decodificados los cuadros vecinos: fuera del hilo principal y sin llenar la memoria del telefono.
 const CERCA = 9, mapas = new Map();
@@ -21,16 +31,7 @@ function ventana() {
     createImageBitmap(x).then(m => { if (own !== imgs) { m.close(); return; } mapas.set(i, m); dirty = true; }, () => mapas.delete(i));
   }
 }
-export async function loadAll(primero = () => { }) {
-  const own = imgs, order = [];
-  for (let i = 0; i <= INTRO; i++) order.push(i);
-  for (const st of [8, 4, 2, 1]) for (let i = 0; i <= BUILT; i += st) order.push(i);
-  order.push(DAY, NIGHT);
-  for (const st of [4, 2, 1]) for (let i = BUILT; i <= NIGHT; i += st) order.push(i);
-  const q = [...new Set(order)]; Promise.all(q.slice(0, 6).map(load)).then(primero);
-  const worker = async () => { while (q.length && own === imgs) await load(q.shift()); };
-  await Promise.all(Array.from({ length: 8 }, worker));
-}
+export async function loadAll(primero) { const own = imgs; await paquete(1, own, primero); await paquete(2, own); }
 const near = i => { for (let k = 0; k < CERCA + 6; k++) { const m = mapas.get(i - k) ?? mapas.get(i + k); if (m) return m; } };
 
 export function sizeHero() {

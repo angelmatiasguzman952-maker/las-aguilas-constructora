@@ -6,7 +6,7 @@ Sitio estático con escenas 3D (Three.js). GitHub Pages publica la carpeta tal c
 - `src/*.js`: código. Tras cambiarlo: `npm install` y `npm run build` (genera `app.js`).
 - `src/modelos.py`: modelos 3D hechos con Blender. Se regeneran con `bash src/modelos.sh <carpeta temporal>` (salen en `m/`).
 - `src/plumas.json`: calco del águila del logo, pieza por pieza.
-- `f/d` y `f/m`: cuadros de la portada (escritorio y celular). 0 a 119 siguen el scroll; 120 a 239 son el paso de día a noche.
+- `f/d` y `f/m`: cuadros de la portada (escritorio y celular). 0 a 119 siguen el scroll; 120 a 239 son el paso de día a noche. La página usa los paquetes `f/*.bin`; si cambian los cuadros: `node src/cuadros.mjs`.
 - `img/`: logo, planos y fotos tomados del sitio público del cliente.
 - WhatsApp del cotizador: `index.html` y `src/main.js`.
 - `noindex` activo. Quitarlo solo al publicar la versión definitiva.

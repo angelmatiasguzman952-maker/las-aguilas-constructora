@@ -26,8 +26,9 @@ export function start() {
 }
 export const logoTex = () => { const t = new T.TextureLoader().load('img/logo.webp'); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.flipY = false; return t; };
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = {};
+const pide = (n, i = 1) => loader.loadAsync(`m/${n}.glb`).catch(e => { if (i > 3) throw e; return new Promise(ok => setTimeout(ok, 700 * i)).then(() => pide(n, i + 1)); });
 export function model(n, shadows = false) {
-  cache[n] ??= loader.loadAsync(`m/${n}.glb`);
+  cache[n] ??= pide(n);
   return cache[n].then(g => {
     const o = g.scene.clone(true);
     o.traverse(k => {
