@@ -32,7 +32,7 @@ const limpia = (o, n) => o.getObjectByName(n);
 /* ---------- El aguila del logo, pieza por pieza ---------- */
 function aguila() {
   const sec = $('.eagle'), v = scene(lienzo('aguila'), { fov: 30, z: 14, key: 3.2 }), root = new T.Group(); v.s.add(root);
-  const tono = ['#c9d0d8', '#27364c', '#c9d0d8', '#223046', '#51688a', '#1c293d', '#e00d14', '#ffae1a'], ld = new SVGLoader();
+  const tono = ['#959ca5', '#2b2e33', '#959ca5', '#35383e', '#474b52', '#24262b', '#b5101b', '#e3b552'], ld = new SVGLoader();
   const desde = [[-5, 4.2, 4, 1.2, -1.4, .5], [4.8, 3.6, -5, -1, .8, 1.4], [-6.4, .4, -3, .6, 1.8, -.8], [6.2, .8, 3.4, -.7, -1.6, .6], [-4.6, -3.6, 2.6, 1.5, .7, 1], [1.2, 4.6, -7, -1.2, 1, -1.2], [5, -3.4, 1.5, .9, -1.2, -.9], [.6, -4.6, 5, -1.3, 1.3, .8]];
   const pz = plumas.map(([, d], i) => {
     const sh = ld.parse(`<svg><path d="${d}"/></svg>`).paths[0].toShapes();
