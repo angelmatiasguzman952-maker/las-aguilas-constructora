@@ -2,7 +2,7 @@ import { $, $$, lenis, ir } from './base.js';
 import { start, render, clamp, still, phone } from './nucleo.js';
 import { tickHero, uiHero, sizeHero, loadAll, soltar } from './portada.js';
 import { escenas, vel, cotiza } from './escenas.js';
-const raiz = document.documentElement, tres = start(); raiz.classList.toggle('tres', tres); raiz.classList.toggle('calma', still);
+const raiz = document.documentElement, tres = start(); raiz.classList.add('js'); raiz.classList.toggle('tres', tres); raiz.classList.toggle('calma', still);
 
 /* carga: el aguila se dibuja mientras llegan los primeros cuadros */
 const min = new Promise(r => setTimeout(r, still ? 0 : 1500)), max = new Promise(r => setTimeout(r, 3500));

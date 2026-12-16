@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="app.js">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js','cargando')</script>
+<script>var h=document.documentElement;h.classList.add('js','cargando');setTimeout(function(){if(!h.classList.contains('lista'))h.classList.remove('js','cargando')},9000)</script>
 </head>
 <body>
 <div class="load" aria-hidden="true"><svg viewBox="40 0 830 610"><path style="--i:0;--c:#959ca5" pathLength="1" d="M457,22 C590,95 722,270 797,437 C728,318 600,150 437,73 L401,57 Q425,38 457,22 Z"/><path style="--i:1;--c:#2b2e33" pathLength="1" d="M437,73 C600,150 728,318 797,437 C705,300 580,160 398,111 Z"/><path style="--i:2;--c:#959ca5" pathLength="1" d="M328,101 Q365,103 398,111 C580,160 705,300 797,437 C690,300 540,165 312,186 L242,192 Q280,145 328,101 Z"/><path style="--i:3;--c:#35383e" pathLength="1" d="M312,186 C540,165 690,300 797,437 C680,310 510,215 258,258 Z"/><path style="--i:4;--c:#474b52" pathLength="1" d="M172,281 Q215,266 258,258 C510,215 680,310 797,437 C640,325 400,255 153,463 Q105,500 66,539 Q88,400 172,281 Z"/><path style="--i:5;--c:#24262b" pathLength="1" d="M153,463 C400,255 640,325 797,437 C650,360 400,310 221,524 Q175,548 127,578 Q135,520 153,463 Z"/><path style="--i:6;--c:#b5101b" pathLength="1" d="M221,524 C400,310 650,360 797,437 C720,410 650,402 583,406 C660,430 722,470 751,530 C690,480 600,458 510,458 C410,458 300,490 221,524 Z"/><path style="--i:7;--c:#e3b552" pathLength="1" d="M583,406 C650,402 720,410 797,437 C830,490 852,560 843,580 C830,592 790,585 712,549 C745,548 757,543 751,530 C722,470 660,430 583,406 Z"/></svg></div>
@@ -23,8 +23,7 @@
 
 <header class="top" id="top">
   <a class="brand" href="#inicio" aria-label="Las Águilas Constructora, inicio">
-    <img src="img/logo.webp" alt="" width="360" height="262">
-    <span><b>LAS ÁGUILAS</b><i>CONSTRUCTORA</i></span>
+    <img src="img/marca.webp" alt="" width="720" height="200">
   </a>
   <nav id="nav" aria-label="Principal">
     <a href="#nosotros">Nosotros</a>
