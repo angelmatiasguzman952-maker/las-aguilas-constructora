@@ -5,7 +5,7 @@ import { escenas, vel, cotiza } from './escenas.js';
 const raiz = document.documentElement, tres = start(); raiz.classList.toggle('tres', tres); raiz.classList.toggle('calma', still);
 
 /* carga: el aguila se dibuja mientras llegan los primeros cuadros */
-const min = new Promise(r => setTimeout(r, still ? 0 : 1500)), max = new Promise(r => setTimeout(r, 5000));
+const min = new Promise(r => setTimeout(r, still ? 0 : 1500)), max = new Promise(r => setTimeout(r, 3500));
 Promise.race([Promise.all([min, new Promise(r => loadAll(r))]), max]).then(() => { raiz.classList.remove('cargando'); raiz.classList.add('lista'); setTimeout(soltar, 350); setTimeout(() => $('.load').remove(), 1400); });
 if (tres) setTimeout(async () => { for (const e of escenas) { try { await e(); } catch (x) { console.error(e.name, x); } await new Promise(r => setTimeout(r, 60)); } raiz.classList.add('maquetas'); }, 1200);
 

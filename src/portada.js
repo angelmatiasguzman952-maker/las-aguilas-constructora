@@ -27,7 +27,7 @@ export async function loadAll(primero = () => { }) {
   for (const st of [8, 4, 2, 1]) for (let i = 0; i <= BUILT; i += st) order.push(i);
   order.push(DAY, NIGHT);
   for (const st of [4, 2, 1]) for (let i = BUILT; i <= NIGHT; i += st) order.push(i);
-  const q = [...new Set(order)]; Promise.all(q.slice(0, INTRO + 1).map(load)).then(primero);
+  const q = [...new Set(order)]; Promise.all(q.slice(0, 6).map(load)).then(primero);
   const worker = async () => { while (q.length && own === imgs) await load(q.shift()); };
   await Promise.all(Array.from({ length: 8 }, worker));
 }
