@@ -81,7 +81,8 @@ html:not(.js) .load{display:none}
 .cargando body{overflow:hidden}
 
 /* el aguila */
-.eagle{height:440vh;background:var(--paper);color:var(--ink)}
+.stage .gl{position:absolute;inset:0}
+.eagle{height:440vh;position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink)}
 .eagle .pin,.plans .pin,.track .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .eagle .pin,.plans .pin,.track .pin,.stage{contain:layout paint style}
 .eagle .gl{position:absolute;inset:0;z-index:1}
@@ -169,6 +170,7 @@ fieldset{border:0;padding:0}legend,.rng label{font-weight:650;font-size:19px;pad
 form .btn{width:100%}
 
 /* contacto */
+.contact{position:relative;overflow:hidden}.contact .gl{position:absolute;inset:0}.contact .wrap{position:relative}
 .contact{padding:clamp(100px,12vw,190px) 0 clamp(80px,9vw,140px)}
 .grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,6vw,110px);margin-top:clamp(44px,5vw,84px)}
 address{font-style:normal;display:grid;gap:34px;font-size:18px}
@@ -204,7 +206,7 @@ footer{padding:0 0 32px;overflow:hidden;background:linear-gradient(var(--ink),#1
   .lema{font-size:15.4vw}
   .eagle{height:380vh}
   .figs dl{gap:38vh}.figs dd{font-size:30vw}.figs .xl dd{font-size:18.4vw}
-  .works .gl{height:420px}
+  .works .gl{height:420px}.contact .gl{display:none}
   .plans{height:460vh}.flat{top:auto;bottom:17%;left:var(--m);width:calc(100% - var(--m)*2);transform:none}
   .ph{top:104px;right:var(--m);width:auto;transform:translateY(28px)}.ph.on{transform:none}
   .ph p:not(.h){margin-top:14px}
@@ -236,7 +238,7 @@ footer{padding:0 0 32px;overflow:hidden;background:linear-gradient(var(--ink),#1
   .eagle,.plans,.track{height:auto}.track .gl{display:none}
   .slist{height:auto}.track .pin,.plans .pin{height:auto;min-height:100vh;position:relative}
   .slist li>div{grid-template-rows:1fr;opacity:1;visibility:visible}
-  .flat{display:none}.ph{position:relative;top:0;left:0;transform:none;opacity:1;visibility:visible;margin-bottom:40px}.plans .txt{height:auto;padding-block:120px}
+  .flat{display:none}.ph,.ph.on{position:relative;top:0;left:0;transform:none;opacity:1;visibility:visible;margin-bottom:40px}.plans .txt{height:auto;padding-block:120px}
 }
 /* sin WebGL: la pagina se lee completa y sin escenas fijas */
 .js:not(.tres) .eagle,.js:not(.tres) .plans,.js:not(.tres) .track{height:auto}
@@ -254,3 +256,5 @@ footer{padding:0 0 32px;overflow:hidden;background:linear-gradient(var(--ink),#1
 .wrap{max-width:none}
 @media(max-width:520px){.chips span{padding:0 11px;font-size:14px}.acts .btn{padding:0 14px;font-size:15px}.lines{top:88px}}
 @media(max-width:900px) and (max-height:760px){.line p:not(.h){font-size:15px}.acts .btn{min-height:48px}.clock button{min-height:46px}}
+
+@media(max-width:900px) and (max-height:700px){.flat{bottom:7%}.slist button{font-size:22px;min-height:38px;padding:4px 0}.slist .on>div p{font-size:14px}}

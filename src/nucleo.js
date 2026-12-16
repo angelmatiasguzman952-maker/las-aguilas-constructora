@@ -40,7 +40,7 @@ export function model(n, shadows = false) {
 export function scene(canvas, { fov = 32, z = 10, shadows = false, key = 2.4 } = {}) {
   const s = new T.Scene(), cam = new T.PerspectiveCamera(fov, 1, .1, 100); s.environment = env; s.environmentIntensity = .8; cam.position.z = z;
   const k = new T.DirectionalLight('#fff3e0', key); k.position.set(4, 7, 5); s.add(k, k.target);
-  if (shadows) { k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 22 }); k.shadow.bias = -.0006; k.shadow.normalBias = .02; k.shadow.radius = 4; }
+  if (shadows) { k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 22 }); k.shadow.bias = -.0006; k.shadow.normalBias = .06; k.shadow.radius = 4; }
   const v = { canvas, cx: canvas.getContext('2d'), s, cam, key: k, on: false, w: 0, h: 0, aspect: 1, tick: null, dirty: true };
   new IntersectionObserver(e => { v.on = e[0].isIntersecting; }, { rootMargin: '12% 0px' }).observe(canvas); views.push(v); return v;
 }

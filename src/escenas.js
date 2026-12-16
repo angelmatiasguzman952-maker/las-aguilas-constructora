@@ -52,8 +52,8 @@ function aguila() {
       m.position.set(c.x + f[0] * r * ab * q, c.y + f[1] * r * ab * (ph ? 1.5 : 1) + onda(t + i * 2, .7, .16) * r, c.z + f[2] * r);
       m.rotation.set(f[3] * r + onda(t + i, .5, .14) * r, f[4] * r * .75 + onda(t + i * 2, .4, .1) * r, f[5] * r * 1.3);
     });
-    root.scale.setScalar(esc * lerp(1, ph ? .86 : .74, fin));
-    root.position.set(ph ? 0 : fin * v.aspect * 1.78, ph ? fin * 1.75 : lerp(.25, 0, fin), 0);
+    root.scale.setScalar(esc * lerp(1, ph ? .86 : .82, fin));
+    root.position.set(ph ? 0 : fin * v.aspect * 1.72, ph ? fin * 1.75 : lerp(.25, 0, fin), 0);
     root.rotation.set(mouse.sy * .12 + onda(t, .6, .03), lerp(-.75, 0, soft(seg(p, 0, .5))) + soft(seg(p, .56, .84)) * Math.PI * 2 + mouse.sx * .28 + onda(t, .45, .07), 0);
     v.key.position.set(lerp(-9, 9, seg(p, .42, .7)), 5, 8);
     big.classList.toggle('on', p < .52); say.classList.toggle('on', p > .68 || still);
@@ -62,25 +62,48 @@ function aguila() {
 }
 
 /* ---------- Piezas de obra flotando entre las cifras ---------- */
-async function flota() {
-  const sec = $('.figs'), v = scene(lienzo('flota'), { fov: 32, z: 13, key: 2.3 }); v.s.add(new T.DirectionalLight('#ff8a5c', .9).translateX(-6));
-  // modelo, x (-1 a 1), altura, profundidad, escala, giro, velocidad
-  const lista = [['casco', -.50, -.1, 1.5, 1.75, [.14, .5, .08], 1], ['viga', -.86, -3.4, -1, 1.15, [.5, .8, .35], 1.25], ['block', .30, -5.4, 1, 1.1, [.6, .5, .2], 1.5], ['castillo', .95, -4.6, -2, 1.1, [.35, .4, -.5], 1.1],
+// modelo, x (-1 a 1), altura, profundidad, escala, giro, velocidad, [x, altura, escala] en telefono
+const PIEZAS = [['casco', -.50, -.1, 1.5, 1.75, [.14, .5, .08], 1, [.1, 1.5, 2.3]], ['viga', -.86, -3.4, -1, 1.15, [.5, .8, .35], 1.25], ['block', .30, -5.4, 1, 1.1, [.6, .5, .2], 1.5], ['castillo', .95, -4.6, -2, 1.1, [.35, .4, -.5], 1.1],
     ['nivel', -.18, 4.6, -1.5, 1, [.25, -.5, .35], .8], ['rodillo', -.78, 3.4, 0, .95, [.2, .5, -.5], 1.15], ['dron', .30, 4.9, -2.4, 1.35, [.35, .5, .05], .7], ['block', -.52, -7.6, -3, 1, [1.2, .3, .5], .9],
     ['gancho', .88, 5.4, -1, .85, [0, .6, 0], 1.3], ['viga', .52, -8.6, -4, 1.2, [.3, -.9, -.4], .85], ['casco', -.66, -10, -2, .9, [.3, .7, -.3], 1.05], ['nivel', .2, -10.6, .5, .9, [.4, .5, -.25], 1.2], ['block', .78, 8.8, -3.5, .9, [.4, 1, .4], .8]];
+const flota = () => flotar('flota', $('.figs'), PIEZAS, 17);
+const contacto = () => phone.matches ? null : flotar('contacto', $('.contact'), [['dron', .62, 1.9, .5, 1.1, [.35, -.5, .05], .35], ['viga', -.12, -3.5, -3, .9, [.4, .9, .3], 1.2]], 6);
+async function flotar(nombre, sec, lista, viaje) {
+  const v = scene(lienzo(nombre), { fov: 32, z: 13, key: 2.3 }); v.s.add(new T.DirectionalLight('#ff8a5c', .9).translateX(-6));
   const it = await Promise.all(lista.slice(0, phone.matches ? 9 : 13).map(async (d, i) => { const o = await model(d[0]), g = new T.Group(); g.add(o); v.s.add(g); const he = o.children.length ? [0, 1, 2, 3].map(k => limpia(o, `helice${k}`)).filter(Boolean) : []; return { g, d, i, he, ex: 0, ey: 0 }; }));
-  const q = V3();
+  const q = V3(); let g = 0;
   v.tick = (t, dt) => {
+    g += (clamp(vel.y * .00035, -.9, .9) - g) * Math.min(1, dt * 4);
     const p = progress(sec), half = Math.tan(16 * Math.PI / 180);
     for (const a of it) {
-      const [, x, y, z, s, r, w] = a.d, H = (13 - z) * half, W = H * v.aspect, k = phone.matches ? .5 : 1;
-      a.g.position.set(x * W * (phone.matches ? .95 : .92), y * (phone.matches ? 1.1 : 1) + (p - .46) * 17 * w + onda(t + a.i * 1.7, .8, .14), z);
+      let [, x, y, z, s, r, w, tel] = a.d; if (tel && phone.matches) [x, y, s] = tel; const H = (13 - z) * half, W = H * v.aspect, k = phone.matches ? .5 : 1;
+      a.g.position.set(x * W * (phone.matches ? .95 : .92), y * (phone.matches ? 1.1 : 1) + (p - .46) * viaje * w + onda(t + a.i * 1.7, .8, .14), z);
       q.copy(a.g.position).project(v.cam); const dx = q.x - mouse.sx, dy = -q.y - mouse.sy, f = Math.max(0, .42 - Math.hypot(dx, dy)) * 2.2;
       a.ex += ((mouse.x || mouse.y ? dx * f * 3 : 0) - a.ex) * Math.min(1, dt * 5); a.ey += ((mouse.x || mouse.y ? -dy * f * 3 : 0) - a.ey) * Math.min(1, dt * 5);
       a.g.position.x += a.ex; a.g.position.y += a.ey; a.g.scale.setScalar(s * k * (phone.matches ? .92 : 1));
-      const gi = a.d[0] === 'gancho' ? .15 : a.d[0] === 'casco' ? .28 : 1; a.g.rotation.set(r[0] + (p - .5) * 2.2 * w * gi + onda(t + a.i, .6, .08) + a.ey * .5, r[1] + (p - .5) * 3 * w * gi + a.ex * .6, r[2] + onda(t + a.i * 3, .5, .07));
+      const gi = a.d[0] === 'gancho' ? .15 : a.d[0] === 'casco' ? .28 : 1; a.g.rotation.set(r[0] + g * w * gi + (p - .5) * 2.2 * w * gi + onda(t + a.i, .6, .08) + a.ey * .5, r[1] + (p - .5) * 3 * w * gi + a.ex * .6, r[2] + onda(t + a.i * 3, .5, .07));
       a.he.forEach((h, i) => h.rotation.y = t * (i % 2 ? 26 : -26));
     }
+  };
+  return compila(v);
+}
+
+/* ---------- Portada: la grua sube acero y el dron supervisa, sobre el video ---------- */
+async function portada() {
+  const sec = $('.hero'), v = scene(lienzo('portada'), { fov: 24, z: 16, key: 2 }), alto = 2 * 16 * Math.tan(12 * Math.PI / 180); v.s.environmentIntensity = .55; v.key.color.set('#ffdcae');
+  const [g, b, d] = await Promise.all(['gancho', 'viga', 'dron'].map(n => model(n))), pen = new T.Group(), vu = new T.Group(); g.position.y = -5.2; b.position.y = -7.15; b.scale.setScalar(.82);
+  const sl = new T.LineSegments(new T.BufferGeometry().setFromPoints([V3(0, -5.95, 0), V3(0, -6.75, -1.2), V3(0, -5.95, 0), V3(0, -6.75, 1.2)]), new T.LineBasicMaterial({ color: '#8a929c' })); b.add(sl); sl.position.y = 7.15 / .82; sl.scale.setScalar(1 / .82);
+  const luz = new T.Mesh(new T.ConeGeometry(1.1, 5, 40, 1, true).translate(0, -2.5, 0), new T.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: .09, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })); luz.rotation.x = .35;
+  pen.add(g, b); vu.add(d, luz); v.s.add(pen, vu); const he = [0, 1, 2, 3].map(k => limpia(d, `helice${k}`)); let vacio = false, ang = 0, va = 0, px = 0;
+  v.tick = (t, dt) => {
+    const p = pinned(sec), ph = phone.matches, W = alto * v.aspect, a = soft(seg(p, .1, .22)) * (1 - soft(seg(p, .4, .5))), f = seg(p, .46, .88);
+    pen.visible = !ph && !still && a > 0; vu.visible = !still && f > 0 && f < 1;
+    if (!pen.visible && !vu.visible) { if (vacio) return false; vacio = true; return; } vacio = false;
+    va += (-ang * 8 - va * .9 + clamp(vel.y * .0008, -1.6, 1.6)) * dt; ang = clamp(ang + va * dt, -.4, .4);
+    pen.scale.setScalar(.6); pen.position.set(W * .41, alto / 2 + lerp(5.2, .95, a), 1); pen.rotation.z = ang + Math.sin(t * .8) * .02; b.rotation.y = .9 + t * .16;
+    const k = soft(seg(f, 0, .3)), z = soft(seg(f, .72, 1)), x = W * (ph ? lerp(.8, .22, k) - Math.sin(f * 5) * .22 : lerp(.7, .33, k) - Math.sin(f * 5.4) * .24) + z * W * .7, y = (ph ? -.4 : .9) + Math.sin(f * 8) * .5 + onda(t, 1.5, .07) + z * 2.6;
+    vu.scale.setScalar(ph ? .52 : .72); vu.rotation.set(.28, -.5 + Math.sin(f * 4) * .7, clamp((px - x) * 5, -.5, .5)); px += (x - px) * Math.min(1, dt * 5); vu.position.set(x, y, 2);
+    he.forEach((h, i) => h.rotation.y = t * (i % 2 ? 34 : -34));
   };
   return compila(v);
 }
@@ -138,7 +161,7 @@ async function servicios() {
   v.tick = t => {
     const p = pinned(sec) * 4, i = Math.min(3, Math.floor(p)), fr = Math.min(1, p - i), f = i < 3 ? i + soft(seg(fr, .8, 1)) : 3, act = Math.min(3, Math.round(f));
     items.forEach((e, k) => { e.classList.toggle('on', k === act); e.style.setProperty('--p', clamp(p - k)); });
-    const lej = phone.matches ? 19.5 : clamp(19 / v.aspect, 10.4, 15); v.cam.position.set(0, lej * .42, lej * .9); v.cam.lookAt(0, .35, 0); aparta(v, .2, -.16);
+    const lej = phone.matches ? 19.5 : clamp(19 / v.aspect, 10.4, 15); v.cam.position.set(0, lej * .42, lej * .9); v.cam.lookAt(0, .35, 0); aparta(v, .2, v.aspect > .52 ? -.2 : -.16);
     R.forEach((g, k) => {
       const d = k - f; g.visible = Math.abs(d) < .98; if (!g.visible) return; g.position.set(phone.matches ? d * 6.4 : 0, phone.matches ? 0 : -d * 5.4, 0); g.rotation.y = -.55 + d * 1.4 + (clamp(p - k) - .5) * .7 + mouse.sx * .15;
       const q = still ? 1 : seg(p - k, -.16, .68); g.updateMatrixWorld(true);
@@ -191,4 +214,4 @@ async function patio() {
   };
   return compila(v);
 }
-export const escenas = [aguila, flota, gancho, plano, servicios, maqueta, patio];
+export const escenas = [portada, aguila, flota, gancho, plano, servicios, maqueta, contacto, patio];

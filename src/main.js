@@ -20,11 +20,12 @@ function measure() {
   sizeHero(); alto = hero.offsetHeight; pin = !phone.matches && !still && innerHeight > 600; works.classList.toggle('pinned', pin); list.style.transform = '';
   run = pin ? list.scrollWidth - innerWidth : 0; $('.rail').scrollLeft = 0; works.style.setProperty('--len', `${innerHeight + run}px`); pos = -1;
 }
-let pos = -1, ant = 0, sk = 0;
+const stage = $('.stage'); let sale = 0, pos = -1, ant = 0, sk = 0;
 function cada(dt) {
   const y = scrollY; vel.y += ((y - ant) / Math.max(dt, .008) - vel.y) * Math.min(1, dt * 10); ant = y;
   const mov = y !== pos || Math.abs(vel.y) > 2; if (!mov) return; pos = y;
-  if (y < alto + 200 || !hero.classList.contains('moved')) uiHero(); top.classList.toggle('solid', y > alto - 80);
+  if (y < alto + 200 || !hero.classList.contains('moved')) uiHero(); top.classList.toggle('solid', y > alto - innerHeight * .96);
+  if (!still) { const k = clamp((y - alto + innerHeight) / innerHeight); if (k !== sale) { sale = k; stage.style.transform = k ? `translateY(${k * 34}%)` : ''; stage.style.opacity = 1 - k * .75; } }
   if (!pin) return; const r = works.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
     list.style.transform = `translate3d(${-clamp(-r.top, 0, run)}px,0,0)`; sk += (clamp(vel.y / 2600, -1, 1) - sk) * .2;
     const rs = cards.map(c => c.offsetLeft + c.offsetWidth / 2); const x = clamp(-r.top, 0, run);
