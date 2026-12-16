@@ -9,6 +9,8 @@ const partes = {
   2: [...new Set([DAY, NIGHT, ...[4, 2, 1].flatMap(s => paso(BUILT + 1, NIGHT, s))])],
 };
 assert.deepEqual([...partes[1], ...partes[2]].sort((a, b) => a - b), paso(0, NIGHT, 1));
+// shortcut: sin video de dia a noche no hay parte 2; al poner f/*/120-238 se vuelve a empacar sola
+if (!fs.existsSync('f/d/120.webp')) delete partes[2];
 for (const set of ['d', 'm']) for (const [n, orden] of Object.entries(partes)) {
   const datos = orden.map(i => fs.readFileSync(`f/${set}/${String(i).padStart(3, '0')}.webp`)), cab = Buffer.alloc(4 + 6 * orden.length);
   cab.writeUInt32LE(orden.length, 0); orden.forEach((i, k) => { cab.writeUInt16LE(i, 4 + 6 * k); cab.writeUInt32LE(datos[k].length, 6 + 6 * k); });

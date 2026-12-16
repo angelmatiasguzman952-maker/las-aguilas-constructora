@@ -31,7 +31,7 @@ function ventana() {
     createImageBitmap(x).then(m => { if (own !== imgs) { m.close(); return; } mapas.set(i, m); dirty = true; }, () => mapas.delete(i));
   }
 }
-export async function loadAll(primero) { const own = imgs; await paquete(1, own, primero); await paquete(2, own); }
+export async function loadAll(primero) { const own = imgs; await paquete(1, own, primero); if (clock.length) await paquete(2, own); }
 const near = i => { for (let k = 0; k < CERCA + 6; k++) { const m = mapas.get(i - k) ?? mapas.get(i + k); if (m) return m; } };
 
 export function sizeHero() {
@@ -81,7 +81,7 @@ export function tickHero(dt) {
     if (intro) { if (listo && mapas.get(Math.floor(cur) + 1)) cur = Math.min(INTRO, cur + dt * 9); if (cur >= INTRO) intro = false; }
     else {
       const built = INTRO + clamp(p / .9) * (BUILT - INTRO);
-      if (p >= .93 && goal === null) { goal = DAY; mark(); }
+      if (clock.length && p >= .93 && goal === null) { goal = DAY; mark(); }
       if (p < .88 && goal !== null) { goal = null; mark(); }
       const to = goal ?? built;
       if (goal !== null && cur >= BUILT - 1) { const st = dt * FPS * 1.5; cur = still ? to : cur < to ? Math.min(to, cur + st) : Math.max(to, cur - st); }
