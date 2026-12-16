@@ -258,3 +258,4 @@ footer{padding:0 0 32px;overflow:hidden;background:linear-gradient(var(--ink),#1
 @media(max-width:900px) and (max-height:760px){.line p:not(.h){font-size:15px}.acts .btn{min-height:48px}.clock button{min-height:46px}}
 
 @media(max-width:900px) and (max-height:700px){.flat{bottom:7%}.slist button{font-size:22px;min-height:38px;padding:4px 0}.slist .on>div p{font-size:14px}}
+.works .head{flex-direction:column;align-items:flex-start;gap:14px}

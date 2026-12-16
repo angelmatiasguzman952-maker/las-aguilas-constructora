@@ -167,7 +167,7 @@ async function servicios() {
       const q = still ? 1 : seg(p - k, -.16, .68); g.updateMatrixWorld(true);
       if (k === 0) {
         const e = (a, b) => 1 - ease(seg(q, a, b)), r = e(.1, .4); N.estructura.k.scale.y = N.estructura.k.userData.s ??= N.estructura.k.scale.y; pon(N.estructura, 0, r * 2.6, 0); pon(N.largueros, 0, e(.3, .6) * 3.2, 0);
-        const a = e(.5, .85), b = e(.58, .95), c = e(.35, .72); pon(N.techo1, 0, a * 3.2, a * 1.8); pon(N.techo2, 0, b * 3.6, -b * 1.8); pon(N.muro_atras, 0, c * .4, -c * 3); pon(N.muro_frente, 0, c * .4, c * 2.6); pon(N.lado1, -c * 2.4, c * .3, 0); pon(N.lado2, c * 2.4, c * .3, 0); N.detalles.k.visible = q > .8; pon(N.detalles, 0, (1 - back(seg(q, .8, 1))) * -.5, 0);
+        const a = e(.5, .85), b = e(.58, .95), c = e(.35, .72); pon(N.techo1, 0, a * 3.2, a * 1.8); pon(N.techo2, 0, b * 3.6, -b * 1.8); pon(N.muro_atras, 0, c * .4, -c * 3); pon(N.muro_frente, 0, c * .3, c * 1.5); pon(N.lado1, -c * 1.3, c * .3, 0); pon(N.lado2, c * 2.4, c * .3, 0); N.detalles.k.visible = q > .8; pon(N.detalles, 0, (1 - back(seg(q, .8, 1))) * -.5, 0);
       } else if (k === 1) {
         const c = (n, a, x, y) => { const e = 1 - ease(seg(q, a, a + .26)); C[n].k.visible = e < .98; pon(C[n], x * e, y * e, 0); }; C.terreno.k.visible = true;
         c('tubo', .04, 4, 0); c('base1', .18, 0, 2.4); c('base2', .32, 0, 2.6); c('carpeta', .46, -3.4, .12); c('pintura', .6, -3.4, .1); c('banqueta', .62, 0, 2); c('detalles', .74, 0, 2.6);
