@@ -105,8 +105,9 @@ for i, x in enumerate([22, 30.5, 39, 47.5]):  # andenes
 for i, x in enumerate([60, 63]): caja(f'reja{i}', x, -.05, 6.8, x + 1.1, 0, 7.3, 'aluminio')
 caja('puerta', 55, -.04, 0, 56.1, 0, 2.3, 'aluminio')
 # logotipo sobre el muro del anden
-lg = bpy.data.meshes.new('logo'); lw = 9.4; lh = lw * 200 / 720
-lg.from_pydata([(5.2, -.06, 6.6), (5.2 + lw, -.06, 6.6), (5.2 + lw, -.06, 6.6 + lh), (5.2, -.06, 6.6 + lh)], [], [(0, 1, 2, 3)])
+LX = 4.2  # donde estaba, mas grande
+lg = bpy.data.meshes.new('logo'); lw = 12.6; lh = lw * 200 / 720
+lg.from_pydata([(LX, -.2, 6.2), (LX + lw, -.2, 6.2), (LX + lw, -.2, 6.2 + lh), (LX, -.2, 6.2 + lh)], [], [(0, 1, 2, 3)])
 lg.uv_layers.new(); uv = lg.uv_layers[0].data
 for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
 o = bpy.data.objects.new('logo', lg); o.data.materials.append(M['logo']); sc.collection.objects.link(o)
@@ -114,7 +115,8 @@ o = bpy.data.objects.new('logo', lg); o.data.materials.append(M['logo']); sc.col
 # oficinas: volumen en la esquina, fachada de vidrio hacia -X
 caja('of_losa', 0, 0, 0, OX, D, .25, 'concreto')
 caja('of_cubierta', 0, 0, HO - 1.5, OX, D, HO, 'concreto')
-caja('of_fascia', -.9, -.9, HO - 1.5, OX, D + .4, HO, 'concreto')     # marco de concreto que sobresale
+caja('of_fascia', -.9, -.9, HO - 1.5, -.3, D + .4, HO, 'concreto')   # marco de concreto solo en la fachada de vidrio, sin tapar el logo
+caja('of_fascia2', -.3, -.12, HO - 1.5, OX, D + .4, HO, 'concreto')
 caja('of_panel', -.6, -.2, 7.1, .1, D, HO - 1.5, 'panel')
 caja('of_pilar', -.9, -.9, 0, .2, .2, HO - 1.5, 'concreto')
 caja('of_remate', -.9, D - .3, 0, .2, D + .4, HO - 1.5, 'concreto')
@@ -271,4 +273,5 @@ if MODO == 'still':
     for f in a[5:] or ['1']:
         sc.frame_set(int(f)); sc.render.filepath = f'{OUT}_{f}.png'; bpy.ops.render.render(write_still=True)
 else:
+    sc.frame_start = int(os.environ.get('DESDE', sc.frame_start))  # DESDE=140 rehace solo el final
     sc.render.filepath = OUT; bpy.ops.render.render(animation=True)
