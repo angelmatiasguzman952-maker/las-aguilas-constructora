@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Sitio estático (HTML, CSS y JS, sin compilación). Abrir con cualquier servidor local.",
   "scripts": {
+    "start": "esbuild --servedir=. --serve=127.0.0.1:4173",
     "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2021 --outfile=app.js"
   },
   "repository": {
@@ -18,7 +19,6 @@
   },
   "homepage": "https://github.com/angelmatiasguzman952-maker/las-aguilas-constructora#readme",
   "devDependencies": {
-    "@gltf-transform/cli": "^4.5.1",
     "esbuild": "^0.28.2",
     "lenis": "^1.3.30",
     "three": "^0.187.0"

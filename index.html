@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Las Águilas Constructora | Construcción y proyectos en Puebla</title>
-<meta name="description" content="Constructora poblana desde 2009. Obra industrial, comercial, residencial y de gobierno en el centro y sur de México.">
+<meta name="description" content="Empresa poblana dedicada a la construcción desde 2009. Obra industrial y comercial en el centro y sur de México.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0d12">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Las Águilas Constructora">
-<meta property="og:description" content="Desliza y mira cómo se levanta una obra, del plano a la entrega.">
+<meta property="og:description" content="Desliza y mira cómo se levanta una obra, de la cimentación a la entrega.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://angelmatiasguzman952-maker.github.io/las-aguilas-constructora/img/portada.jpg">
 <link rel="icon" href="img/icon.png">
@@ -27,7 +27,7 @@
   </a>
   <nav id="nav" aria-label="Principal">
     <a href="#nosotros">Nosotros</a>
-    <a href="#obras">Obras</a>
+    <a href="#obras">Experiencia</a>
     <a href="#servicios">Servicios</a>
     <a href="#contacto">Contacto</a>
     <a class="btn" href="#cotizar">Cotizar obra</a>
@@ -38,66 +38,68 @@
 <main>
 <section class="hero" id="inicio" aria-label="Inicio">
   <div class="stage">
-    <canvas id="film" role="img" aria-label="Un edificio se construye sobre un terreno vacío: primero el plano, luego la estructura y la fachada, hasta quedar terminado"></canvas>
+    <video id="film" muted autoplay loop playsinline preload="auto" poster="v/portada.jpg" aria-label="Una nave industrial con oficinas se construye de día: primero la losa, luego la estructura de acero, los muros y la fachada, hasta quedar terminada con el logotipo de Las Águilas Constructora">
+      <source src="v/movil.webm" type="video/webm; codecs=vp9" media="(max-width:900px),(max-aspect-ratio:1/1)">
+      <source src="v/movil.mp4" type="video/mp4" media="(max-width:900px),(max-aspect-ratio:1/1)">
+      <source src="v/escritorio.webm" type="video/webm; codecs=vp9">
+      <source src="v/escritorio.mp4" type="video/mp4">
+    </video>
     <div class="veil" aria-hidden="true"></div>
-    <canvas class="gl" data-v="portada" aria-hidden="true"></canvas>
 
     <div class="lines">
-      <div class="line on" data-s="0">
+      <div class="line on">
         <h1>Construimos <b>el futuro<em>.</em></b></h1>
-        <p>Obra industrial, comercial, residencial y de gobierno. Desde Puebla para el centro y sur de México.</p>
+        <p>Obra industrial y comercial, desde Puebla para el centro y sur de México.</p>
         <div class="acts"><a class="btn big" href="#cotizar">Solicitar cotización</a><a class="btn ghost big" href="#obras">Ver obras</a></div>
       </div>
-      <div class="line" data-s="1"><p class="h">Del plano <b>a la estructura<em>.</em></b></p><p>Proyecto ejecutivo, cálculo estructural y mecánica de suelos antes de mover la primera piedra.</p></div>
-      <div class="line" data-s="2"><p class="h">Cada piso, <b>supervisado<em>.</em></b></p><p>Seguimiento continuo de los trabajos y registro de la obra con dron y fotografía 360.</p></div>
-      <div class="line" data-s="3"><p class="h">Lista, <b>para entregar<em>.</em></b></p><p>Así se ve terminada, del primer trazo a la entrega.</p>
-      </div>
     </div>
-
-    <ol class="steps" aria-label="Etapas de la obra">
-      <li><button data-go="0">Plano</button></li>
-      <li><button data-go="1">Estructura</button></li>
-      <li><button data-go="2">Fachada</button></li>
-      <li><button data-go="3">Entrega</button></li>
-    </ol>
-    <p class="hint" aria-hidden="true">Desliza para construir</p>
+    <p class="ilus">Imagen ilustrativa</p>
+    <button class="pausa" type="button" aria-pressed="false" aria-label="Pausar el video"><span aria-hidden="true"></span></button>
   </div>
 </section>
 
 <section class="eagle" id="nosotros" aria-labelledby="t-nos">
   <div class="pin">
     <canvas class="gl" data-v="aguila" aria-hidden="true"></canvas>
-    <p class="lema" aria-hidden="true"><span>Cada pieza,</span> <b>en su lugar<em>.</em></b></p>
+    <img class="fijo" src="img/logo-vertical.webp" alt="" width="600" height="557" loading="lazy">
+    <p class="lema" aria-hidden="true"><span>Cada pieza</span> <b>en su lugar exacto<em>.</em></b></p>
     <div class="say">
-      <h2 id="t-nos">Empresa poblana, en obra <b>desde 2009<em>.</em></b></h2>
-      <p class="lead">Trabajamos para la industria, el comercio, las familias y el gobierno. Nuestro compromiso se resume en tres palabras: certeza, seguridad y confianza.</p>
+      <h2 id="t-nos">Empresa poblana dedicada a la construcción <b>desde 2009<em>.</em></b></h2>
+      <p class="lead">Trabajamos para la industria, el comercio y el sector público y privado.</p>
+      <p class="lead">Nuestro compromiso se resume en tres acciones:</p>
+      <p class="valores">Certeza, seguridad y confianza.</p>
     </div>
   </div>
 </section>
 
 <section class="figs" aria-label="Las Águilas en cifras">
-  <canvas class="gl" data-v="flota" aria-hidden="true"></canvas>
-  <dl class="wrap">
+  <dl class="wrap f1">
     <div class="xl" data-r><dt>metros cuadrados construidos</dt><dd>+<span data-n="425000">425,000</span></dd></div>
-    <div class="rt" data-r><dt>obras de construcción y remodelación</dt><dd>+<span data-n="180">180</span></dd></div>
-    <div data-r><dt>de entregas a tiempo</dt><dd><span data-n="100">100</span>%</dd></div>
+    <div data-r><dt>años de experiencia</dt><dd><span id="anios" data-n="17">17</span></dd></div>
   </dl>
+  <div class="wrap f2">
+    <img class="casco" data-r src="img/casco.webp" alt="Casco de obra blanco con el logotipo completo de Las Águilas Constructora" width="1100" height="873" loading="lazy">
+    <dl><div data-r><dt>obras de construcción, remodelación y ampliación</dt><dd><small>Más de</small> <span data-n="180">180</span></dd></div></dl>
+  </div>
+  <div class="f3">
+    <div class="collage" aria-hidden="true"><img src="img/nave.webp" alt="" loading="lazy" width="640" height="480"><img src="img/pavimento.webp" alt="" loading="lazy" width="640" height="480"><img src="img/interior.webp" alt="" loading="lazy" width="640" height="480"><img src="img/nave-estructura.webp" alt="" loading="lazy" width="640" height="480"><img src="img/puente.webp" alt="" loading="lazy" width="640" height="480"><img src="img/banco.webp" alt="" loading="lazy" width="640" height="480"><img src="img/carpeta.webp" alt="" loading="lazy" width="640" height="480"><img src="img/cajas.webp" alt="" loading="lazy" width="640" height="480"><img src="img/remodelacion.webp" alt="" loading="lazy" width="640" height="480"><img src="img/pasillo.webp" alt="" loading="lazy" width="640" height="480"></div>
+    <dl class="wrap"><div data-r><dt>de entregas a tiempo</dt><dd><span data-n="100">100</span> %</dd></div></dl>
+  </div>
 </section>
 
 <section class="works" id="obras" aria-labelledby="t-ob">
   <div class="pin">
-    <canvas class="gl" data-v="gancho" aria-hidden="true"></canvas>
-    <div class="wrap head"><h2 id="t-ob" data-w>Obras que <b>ya están en pie<em>.</em></b></h2><p data-r>Fotografías del archivo de Las Águilas.</p></div>
+    <div class="wrap head"><h2 id="t-ob" data-w>Obras que <b>ya están en pie<em>.</em></b></h2><p data-r>Archivo: Las Águilas</p></div>
     <div class="rail" tabindex="0" role="region" aria-label="Galería de obras, desplazable">
       <ul>
         <li class="w3"><img src="img/nave.webp" alt="Exterior de una nave industrial blanca y gris con trabajadores al frente" loading="lazy" width="1280" height="960"><h3>Nave industrial</h3><p>Obra terminada</p></li>
         <li class="w2"><img src="img/nave-estructura.webp" alt="Interior de una nave con columnas y techo de estructura metálica en proceso" loading="lazy" width="1280" height="960"><h3>Estructura metálica</h3><p>Nave en proceso</p></li>
         <li class="w3"><img src="img/banco.webp" alt="Fachada de una sucursal bancaria" loading="lazy" width="1280" height="960"><h3>Sucursal bancaria</h3><p>Obra comercial</p></li>
-        <li class="w2"><img src="img/interior.webp" alt="Interior de oficinas con piso pulido y canceles de vidrio" loading="lazy" width="1280" height="960"><h3>Área de atención</h3><p>Interiores y cancelería</p></li>
+        <li class="w2"><img src="img/interior.webp" alt="Interior de oficinas con piso pulido y canceles de vidrio" loading="lazy" width="1280" height="960"><h3>Área de atención</h3><p>Sucursal bancaria</p></li>
         <li class="w3"><img src="img/pavimento.webp" alt="Compactadora sobre asfalto nuevo frente a un edificio" loading="lazy" width="1280" height="960"><h3>Pavimentación</h3><p>Infraestructura</p></li>
-        <li class="w2"><img src="img/terraceria.webp" alt="Motoconformadora abriendo un camino al atardecer" loading="lazy" width="1280" height="614"><h3>Caminos y terracerías</h3><p>Maquinaria en sitio</p></li>
+        <li class="w2"><img src="img/pavimentadora.webp" alt="Extendedora de asfalto y operadores trabajando en un camino" loading="lazy" width="1280" height="720"><h3>Caminos</h3><p>Maquinaria en sitio</p></li>
         <li class="w3"><img src="img/puente.webp" alt="Puente vehicular visto desde abajo" loading="lazy" width="1280" height="583"><h3>Puentes</h3><p>Infraestructura</p></li>
-        <li class="w2"><img src="img/carpeta.webp" alt="Cuadrilla tendiendo carpeta asfáltica en una carretera" loading="lazy" width="1280" height="996"><h3>Carpeta asfáltica</h3><p>Obra pública</p></li>
+        <li class="w2"><img src="img/carpeta.webp" alt="Cuadrilla tendiendo carpeta asfáltica en una carretera" loading="lazy" width="1280" height="996"><h3>Carpeta asfáltica</h3><p>Infraestructura</p></li>
       </ul>
     </div>
   </div>
@@ -105,20 +107,31 @@
 
 <section class="plans" aria-labelledby="t-plans">
   <div class="pin">
-    <canvas class="gl" data-v="plano" aria-hidden="true"></canvas>
-    <img class="flat" src="img/plano-fachadas.webp" alt="Plano de las fachadas de una agencia automotriz" width="1800" height="1348" loading="lazy">
+    <img class="agua" src="img/logo.webp" alt="" width="600" height="436" loading="lazy">
+    <img class="flat" src="img/plano-claro.webp" alt="Plano con tres fachadas de un edificio comercial" width="1800" height="1348" loading="lazy">
+    <div class="alza" role="img" aria-label="El mismo edificio en tres etapas: dibujo, estructura de acero y obra terminada">
+      <img class="capa" src="img/agencia-trazo.webp" alt="" width="1800" height="1013" loading="lazy">
+      <img class="capa" src="img/agencia-acero.webp" alt="" width="1800" height="1013" loading="lazy">
+      <img class="capa" src="img/agencia-final.webp" alt="" width="1800" height="1013" loading="lazy">
+      <i class="regla"></i>
+    </div>
     <div class="wrap txt">
-      <div class="ph on"><h2 id="t-plans">Primero se dibuja <b>bien<em>.</em></b></h2><p>Planos reales de una agencia automotriz, hechos por nuestro equipo. Elaboramos anteproyectos, proyectos ejecutivos y estudios urbanos.</p></div>
+      <div class="ph on"><h2 id="t-plans"><span>¡Primero se dibuja bien,</span> <b>y después se construye muy bien!</b></h2><p>Elaboramos anteproyectos, proyectos ejecutivos y estudios urbanos.</p></div>
       <div class="ph"><p class="h">Luego se <b>calcula<em>.</em></b></p><p>Levantamientos arquitectónicos, estructurales, topográficos y de instalaciones. Cálculo estructural y mecánica de suelos.</p></div>
-      <div class="ph"><p class="h">Y entonces <b>se levanta<em>.</em></b></p><p>Cada línea del plano se vuelve obra. Modelo 3D ilustrativo, inspirado en ese proyecto.</p></div>
+      <div class="ph"><p class="h">Y entonces <b>se levanta<em>.</em></b></p><p>Cada línea del plano se vuelve obra. Imagen ilustrativa.</p></div>
     </div>
   </div>
 </section>
 
 <section class="serv" id="servicios" aria-labelledby="t-serv">
-  <div class="wrap intro"><h2 id="t-serv" data-w>Todo lo que tu obra necesita, <b>en un solo equipo<em>.</em></b></h2></div>
+  <div class="wrap intro"><h2 id="t-serv" data-w>Todo lo que tu obra necesita <b>en un solo equipo<em>.</em></b></h2></div>
   <div class="track"><div class="pin">
-    <canvas class="gl" data-v="servicios" aria-hidden="true"></canvas>
+    <div class="fotos">
+      <figure class="foto on"><img src="img/nave-estructura.webp" alt="Nave industrial en construcción con columnas y armaduras de acero" width="1280" height="960" loading="lazy"></figure>
+      <figure class="foto"><img style="--x:45%" src="img/zanja.webp" alt="Retroexcavadora y cuadrilla colocando tubería de drenaje en una calle" width="1280" height="720" loading="lazy"></figure>
+      <figure class="foto"><img style="--x:80%" src="img/supervision.webp" alt="Dos supervisores con casco y chaleco revisan un plano en una tableta mientras un dron sobrevuela la estructura" width="1600" height="900" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure>
+      <figure class="foto"><img style="--x:78%" src="img/herramientas.webp" alt="Trabajador de remodelación con cinturón de herramientas en un local en obra" width="1600" height="900" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure>
+    </div>
     <ul class="wrap slist">
       <li class="on"><button>Construcción</button><div><p>Naves industriales, tiendas comerciales, escuelas, sucursales bancarias, clínicas de salud, casa habitación y residencias.</p></div></li>
       <li><button>Infraestructura</button><div><p>Drenajes sanitarios y pluviales, alcantarillado, agua potable, perforación de pozos, electrificación, alumbrado público, banquetas y guarniciones, terracerías, pavimentos y adoquinamientos.</p></div></li>
@@ -126,13 +139,27 @@
       <li><button>Remodelación</button><div><p>Carpintería, pisos, herrería, cancelería, cristalería, plomería, tablaroca y Durock, impermeabilizantes, pastas, pinturas e instalaciones en general.</p></div></li>
     </ul>
   </div></div>
-  <p class="wrap cert" data-r>Personal certificado por la STPS en habilidades DC3 y en la aplicación de Normas Oficiales Mexicanas.</p>
+  <p class="wrap cert" data-r>Personal con habilidades para el trabajo en obra y la aplicación de Normas Oficiales Mexicanas.</p>
 </section>
 
 <section class="quote" id="cotizar" aria-labelledby="t-cot">
   <div class="wrap">
-    <div class="qh"><h2 id="t-cot" data-w>Cuéntanos <b>tu obra<em>.</em></b></h2><p class="lead" data-r>Elige, ajusta y mírala crecer. Tu solicitud llega por WhatsApp directo a la constructora, ya escrita.</p>
-      <div class="maq"><canvas class="gl" data-v="maqueta" role="img" aria-label="Maqueta 3D del tipo de obra elegido. Arrástrala para girarla"></canvas></div></div>
+    <div class="qh"><h2 id="t-cot" data-w>Cuéntanos <b>tu obra<em>.</em></b></h2><p class="lead" data-r>Elige, ajusta y mírala crecer. Tu solicitud llega por WhatsApp directo a la empresa.</p>
+      <div class="maq">
+        <div class="fotos">
+          <figure class="foto on"><img src="img/nave.webp" alt="Nave industrial terminada" width="1280" height="960" loading="lazy"></figure>
+          <figure class="foto"><img src="img/banco.webp" alt="Sucursal bancaria terminada" width="1280" height="960" loading="lazy"></figure>
+          <figure class="foto"><img src="img/casa.webp" alt="Casa contemporánea de dos niveles" width="1280" height="720" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure>
+          <figure class="foto"><img src="img/remodelacion.webp" alt="Local en remodelación con andamio y plafón abierto" width="1280" height="960" loading="lazy"></figure>
+          <figure class="foto"><img src="img/pavimento.webp" alt="Compactadora sobre asfalto nuevo" width="1280" height="960" loading="lazy"></figure>
+        </div>
+        <svg id="escala" viewBox="0 0 400 120" aria-hidden="true"><rect id="huella" rx="1"/>
+          <g data-largo="4.5" data-ancho="1.8"><rect width="4.5" height="1.8" rx=".5"/><path d="M1.2.25h.6v1.3h-.6zM3 .25h.5v1.3H3z" class="hueco"/></g>
+          <g data-largo="16.5" data-ancho="2.6"><rect width="13.2" height="2.6" rx=".15"/><rect x="13.6" y=".15" width="2.9" height="2.3" rx=".4"/></g>
+          <g data-largo="105" data-ancho="68"><path class="linea" d="M0 0h105v68H0zM52.500 0v68M0 14h16.500v40H0M105 14H88.500v40H105"/><circle class="linea" cx="52.500" cy="34" r="9.150"/></g>
+        </svg>
+        <p id="escala-t" aria-live="polite"></p>
+      </div></div>
     <form id="q" data-r>
       <fieldset><legend>¿Qué quieres construir?</legend>
         <div class="chips">
@@ -151,15 +178,22 @@
   </div>
 </section>
 
+<section class="voces" id="opiniones" aria-labelledby="t-op" hidden>
+  <div class="wrap"><h2 id="t-op">Lo que dicen <b>nuestros clientes<em>.</em></b></h2><ul></ul></div>
+</section>
+
 <section class="contact" id="contacto">
-  <canvas class="gl" data-v="contacto" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 data-w>Hablemos <b>de frente<em>.</em></b></h2>
     <div class="grid">
       <address data-r>
-        <div><h3>Oficina Puebla</h3><p>Av. 43 Oriente 16, int. 107, Col. Huexotitla, 72534 Puebla, Pue.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Las+%C3%81guilas+Constructora+en+Puebla" target="_blank" rel="noopener">Cómo llegar</a></p></div>
-        <div><h3>Teléfonos</h3><p><a href="tel:+522222060341">222 206 0341</a> (WhatsApp)</p><p><a href="tel:+522228901657">222 890 1657</a></p><p><a href="tel:+522228902320">222 890 2320</a></p></div>
-        <div><h3>Correo</h3><p><a href="mailto:direccion@constructoralasaguilas.com">direccion@<wbr>constructoralasaguilas.com</a></p><p>También con oficina en Veracruz.</p></div>
+        <div><h3>Oficina matriz Puebla</h3><p>Av. 43 Oriente 16, int. 107, Col. Huexotitla, 72534 Puebla, Pue.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Las+%C3%81guilas+Constructora+en+Puebla" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+        <div><h3>Oficina sucursal Veracruz</h3></div>
+        <div><h3>Teléfonos</h3>
+          <p class="movil"><span>Móvil - WhatsApp</span><a href="tel:+522222060341">222 206 0341</a><a href="https://wa.me/522222060341" target="_blank" rel="noopener" aria-label="Abrir WhatsApp con el 222 206 0341">Abrir WhatsApp</a></p>
+          <p class="movil"><span>Móvil - WhatsApp</span><a href="tel:+522211913755">22 11 91 37 55</a><a href="https://wa.me/522211913755" target="_blank" rel="noopener" aria-label="Abrir WhatsApp con el 22 11 91 37 55">Abrir WhatsApp</a></p>
+          <p class="movil"><span>Otros teléfonos</span><a href="tel:+522228901657">222 890 1657</a><a href="tel:+522228902320">222 890 2320</a></p></div>
+        <div id="correos"><h3>Correos</h3><p><a href="mailto:direccion@constructoralasaguilas.com">direccion@<wbr>constructoralasaguilas.com</a></p></div>
       </address>
       <iframe data-r title="Mapa de la oficina en Puebla" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=19.0274369,-98.2070018&z=16&hl=es&output=embed"></iframe>
     </div>
@@ -168,8 +202,8 @@
 </main>
 
 <footer>
-  <div class="wrap"><div class="yard"><canvas class="gl" data-v="patio" aria-hidden="true"></canvas><p class="word" aria-hidden="true"><span><i>L</i></span><span><i>A</i></span><span><i>S</i></span> <span><i>Á</i></span><span><i>G</i></span><span><i>U</i></span><span><i>I</i></span><span><i>L</i></span><span><i>A</i></span><span><i>S</i></span></p></div>
-  <div class="foot"><p>Las Águilas Constructora S.A. de C.V.</p><p>Propuesta de diseño por LeviTup</p><a href="#inicio">Volver arriba</a></div></div>
+  <div class="wrap"><a class="sello" href="#inicio" aria-label="Las Águilas Constructora, volver al inicio"><img src="img/marca.webp" alt="" width="720" height="200" loading="lazy"></a>
+  <div class="foot"><p>Las Águilas Constructora</p><p>Propuesta de diseño por LeviTup</p><a href="#inicio">Volver arriba</a></div></div>
 </footer>
 <script type="module" src="app.js"></script>
 </body>
