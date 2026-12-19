@@ -84,8 +84,9 @@
   "titulo": "Pavimentación",
   "pie": "Maquinaria de compactación sobre una vialidad.",
   "alt": "Compactadora de neumáticos sobre asfalto nuevo en una carretera de montaña",
-  "w": 853,
-  "h": 1065
+  "w": 1600,
+  "h": 1998,
+  "ia": true
  },
  {
   "n": 9,
@@ -139,8 +140,9 @@
   "titulo": "Armado de acero",
   "pie": "Detalle de varillas y estribos.",
   "alt": "Armado de varilla y estribos en una cimentación corrida",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 14,
@@ -249,8 +251,9 @@
   "titulo": "Trabajos en altura",
   "pie": "Personal trabajando en una terraza de edificio.",
   "alt": "Personal trabajando en la terraza de un edificio, con la ciudad al fondo",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 24,
@@ -271,8 +274,9 @@
   "titulo": "Infraestructura vial",
   "pie": "Vista de una carretera asfaltada.",
   "alt": "Carretera asfaltada con acotamiento en un paisaje abierto",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 26,
@@ -282,8 +286,9 @@
   "titulo": "Colado de concreto",
   "pie": "Personal y camión mezclador en zona de cimentación.",
   "alt": "Camión mezclador y personal colando concreto en una cimentación",
-  "w": 850,
-  "h": 1063
+  "w": 1600,
+  "h": 2001,
+  "ia": true
  },
  {
   "n": 27,
@@ -326,8 +331,9 @@
   "titulo": "Compactación de caminos",
   "pie": "Rodillo compactador sobre una vía de terracería.",
   "alt": "Rodillo compactador sobre un camino de terracería",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 31,
@@ -348,8 +354,9 @@
   "titulo": "Acabados interiores",
   "pie": "Pasillo con locales y cubierta metálica.",
   "alt": "Pasillo con locales y cubierta metálica traslúcida",
-  "w": 850,
-  "h": 1063
+  "w": 1600,
+  "h": 2001,
+  "ia": true
  },
  {
   "n": 33,
@@ -381,8 +388,9 @@
   "titulo": "Volkswagen Group Academy",
   "pie": "Vista exterior del edificio identificado en la fotografía.",
   "alt": "Fachada de un edificio con el rótulo Volkswagen Group Academy",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 36,
@@ -469,8 +477,9 @@
   "titulo": "Edificación industrial",
   "pie": "Vista exterior de una nave con personal y trabajos en proceso.",
   "alt": "Exterior de una nave industrial con personal y trabajos en proceso",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 44,
@@ -480,8 +489,9 @@
   "titulo": "Armaduras para cimentación",
   "pie": "Preparación de jaulas cilíndricas de acero en el área de obra.",
   "alt": "Jaulas de acero para pilas de cimentación preparadas en la obra",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 45,
@@ -491,8 +501,9 @@
   "titulo": "Maquinaria y personal",
   "pie": "Tres personas con casco frente a una excavadora.",
   "alt": "Tres personas con casco frente a una excavadora",
-  "w": 1252,
-  "h": 1066
+  "w": 1600,
+  "h": 1362,
+  "ia": true
  },
  {
   "n": 46,
@@ -502,8 +513,9 @@
   "titulo": "Equipo de trabajo",
   "pie": "Grupo de cinco personas con chalecos y cascos en una obra.",
   "alt": "Cinco integrantes del equipo con chalecos y cascos en una obra",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 47,
@@ -535,8 +547,9 @@
   "titulo": "Cimbra de madera",
   "pie": "Encofrado longitudinal con acero de refuerzo.",
   "alt": "Cimbra de madera longitudinal con acero de refuerzo",
-  "w": 853,
-  "h": 1066
+  "w": 1600,
+  "h": 2000,
+  "ia": true
  },
  {
   "n": 50,
@@ -623,8 +636,9 @@
   "titulo": "Ejecución de losa",
   "pie": "Cuadrilla colocando y distribuyendo concreto sobre acero.",
   "alt": "Cuadrilla colocando y extendiendo concreto sobre el acero de una losa",
-  "w": 1536,
-  "h": 804
+  "w": 1600,
+  "h": 838,
+  "ia": true
  },
  {
   "n": 58,
@@ -634,8 +648,9 @@
   "titulo": "Montaje de acero",
   "pie": "Trabajadores colocando una parrilla de refuerzo vertical.",
   "alt": "Trabajadores colocando una parrilla de acero vertical",
-  "w": 850,
-  "h": 1063
+  "w": 1600,
+  "h": 2001,
+  "ia": true
  },
  {
   "n": 59,
@@ -656,8 +671,9 @@
   "titulo": "Colado de piso industrial",
   "pie": "Distribución de concreto premezclado al interior de una nave.",
   "alt": "Colado de piso con concreto premezclado dentro de una nave",
-  "w": 1536,
-  "h": 804
+  "w": 1600,
+  "h": 838,
+  "ia": true
  },
  {
   "n": 61,
@@ -667,8 +683,9 @@
   "titulo": "Acondicionamiento interior",
   "pie": "Área con cubierta metálica, perfilería y elementos de concreto.",
   "alt": "Área con cubierta metálica, perfilería y muros de concreto",
-  "w": 855,
-  "h": 1066
+  "w": 1600,
+  "h": 1995,
+  "ia": true
  },
  {
   "n": 62,
@@ -678,8 +695,9 @@
   "titulo": "Construcción de muros",
   "pie": "Muros con aplanado y vanos junto a una edificación industrial.",
   "alt": "Muros aplanados con vanos junto a una edificación industrial",
-  "w": 853,
-  "h": 1066
+  "w": 1600,
+  "h": 2000,
+  "ia": true
  },
  {
   "n": 63,
@@ -700,8 +718,8 @@
   "titulo": "Acabados interiores",
   "pie": "Pavimento modular, puertas de madera y detalles de iluminación.",
   "alt": "Pasillo con piso modular y puertas de madera",
-  "w": 3196,
-  "h": 4264,
+  "w": 1600,
+  "h": 2135,
   "ia": true
  },
  {
@@ -723,8 +741,9 @@
   "titulo": "Espacios de atención",
   "pie": "Interior con plafón modular, iluminación y divisiones acristaladas.",
   "alt": "Interior con plafón modular, iluminación y divisiones de vidrio",
-  "w": 1066,
-  "h": 1066
+  "w": 1600,
+  "h": 1600,
+  "ia": true
  },
  {
   "n": 67,

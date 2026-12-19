@@ -35,7 +35,7 @@ uv run --with pymupdf --with pillow --with numpy python -I tools/fotos.py ruta/a
 - Originales intactos: `assets/images/<carpeta>/original/`. Versiones web: `assets/images/<carpeta>/*.webp`.
 - Carpetas: `projects`, `team`, `services`, `machinery`, `company`, `architecture`.
 - Solo se usan en la página las de origen `obra` (41) y el mapa corporativo. Las `promo` (14, con texto o montaje) y las `ref` (13, parecen de banco de imágenes) quedan guardadas pero fuera de la página. `tools/html.mjs` se niega a poner una que no sea de obra.
-- Las versiones web llevan una mejora clásica y suave (balance de blancos, niveles, ruido y nitidez, solo cuando la foto lo necesita); los originales quedan intactos. Si existe `assets/images/<carpeta>/ia/NN-slug.jpg` (versión escalada 4x con IA), las versiones web salen de ella. Hoy solo la 64 (Canva); el resto espera créditos.
+- Las versiones web llevan una mejora clásica y suave (balance de blancos, niveles, ruido y nitidez, solo cuando la foto lo necesita); los originales quedan intactos. Si existe `assets/images/<carpeta>/ia/NN-slug.jpg` (versión escalada con IA, guardada a 1600 px), las versiones web salen de ella. Hay 20 así, y las 11 fotos propias del sitio en `img/` también están escaladas. Se descartaron las versiones «generativas» (inventaban rostros, piezas y mobiliario).
 - Fotos con poca resolución (menos de 1,200 px de ancho): 64, 26, 32, 58, 08, 49, 15, 31, 62, 61, 54 y varias de 1,066 px. Sirven en tarjetas y collage, no a pantalla completa.
 - `img/`: logo, planos y fotos que el cliente entregó antes (sin marca de agua). La portada es un render de Blender (`blender/escena.py`), rotulado «Animación ilustrativa».
 
