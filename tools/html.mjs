@@ -1,6 +1,6 @@
 // Arma index.html desde src/index.html: cambia cada <!--foto:NN|sizes|clase|eager--> por su <img> con srcset,
 // medidas y texto alternativo tomados de src/catalogo.json (una sola fuente para las 68 fotos).
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const cat = JSON.parse(readFileSync('src/catalogo.json', 'utf8')), por = new Map(cat.map(c => [c.n, c]));
 export const ruta = (c, a) => `assets/images/${c.carpeta}/${c.archivo}-${a}.webp`;
 export function img(n, sizes = '100vw', clase = '', eager = false) {
@@ -12,7 +12,8 @@ export function img(n, sizes = '100vw', clase = '', eager = false) {
 const src = readFileSync('src/index.html', 'utf8');
 let out = src.replace(/<!--foto:([^>]*?)-->/g, (_, a) => { const [n, s, k, e] = a.split('|'); return img(n, s || undefined, k, e === 'eager'); });
 // el trozo compartido (GSAP, Lenis) se pide junto con app.js; el del aguila 3D no, se descarga solo si hace falta
-const trozos = readdirSync('dist').filter(f => /^chunk-.*\.js$/.test(f)).map(f => '<link rel="modulepreload" href="dist/' + f + '">').join('\n');
+const meta = JSON.parse(readFileSync('dist/meta.json', 'utf8')).outputs, app = meta['dist/app.js'];
+const trozos = app.imports.filter(i => i.kind === 'import-statement').map(i => '<link rel="modulepreload" href="' + i.path + '">').join('\n');
 out = out.replace('<!--precarga-->', trozos);
 if (/<!--foto:/.test(out)) throw new Error('quedo una foto sin cambiar');
 writeFileSync('index.html', out);

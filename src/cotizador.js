@@ -5,7 +5,7 @@ import { $, $$, ir, lerp } from './base.js';
 export const WA = ['522222060341', '522211913755'];
 const TIPOS = { nave: 'Nave industrial', local: 'Local comercial', vivienda: 'Vivienda', infra: 'Infraestructura', remo: 'Remodelación', otro: 'Otro' };
 const ORDEN = Object.keys(TIPOS), PROP = [1.8, 1.5, 1.2, 6, 1.4, 1.5], CLAVE = 'cotizacion';
-const f = $('#cot'), pasos = $$('.paso', f), barras = $$('.cot-prog i', f), sig = $('#cot-sig'), atras = $('#cot-atras');
+const f = $('#cot'), pasos = $$('.paso', f), barras = $$('.cot-prog li', f), sig = $('#cot-sig'), atras = $('#cot-atras');
 const m2 = $('#m2'), m2r = $('#m2r'), fotos = $$('.cf');
 let paso = 0;
 const v = n => (f.elements[n]?.value ?? '').trim();

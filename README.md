@@ -29,13 +29,14 @@ Después de cambiar `src/` hay que correr `npm run build` y subir también `inde
 `tools/fotos.py` extrae las 68 fotos del PDF del catálogo con sus bytes originales y genera WebP de 800 y 1600 px:
 
 ```
-uv run --with pymupdf --with pillow python -I tools/fotos.py ruta/al/Las_Aguilas_Catalogo_v07.pdf
+uv run --with pymupdf --with pillow --with numpy python -I tools/fotos.py ruta/al/Las_Aguilas_Catalogo_v07.pdf
 ```
 
 - Originales intactos: `assets/images/<carpeta>/original/`. Versiones web: `assets/images/<carpeta>/*.webp`.
 - Carpetas: `projects`, `team`, `services`, `machinery`, `company`, `architecture`.
 - Solo se usan en la página las de origen `obra` (41) y el mapa corporativo. Las `promo` (14, con texto o montaje) y las `ref` (13, parecen de banco de imágenes) quedan guardadas pero fuera de la página. `tools/html.mjs` se niega a poner una que no sea de obra.
-- No se retocó ninguna foto: solo cambio de tamaño y compresión.
+- Las versiones web llevan una mejora clásica y suave (balance de blancos, niveles, ruido y nitidez, solo cuando la foto lo necesita); los originales quedan intactos. No se usó IA: no se escaló ni se inventó detalle.
+- Fotos con poca resolución (menos de 1,200 px de ancho): 64, 26, 32, 58, 08, 49, 15, 31, 62, 61, 54 y varias de 1,066 px. Sirven en tarjetas y collage, no a pantalla completa.
 - `img/`: logo, planos y fotos que el cliente entregó antes (sin marca de agua). La portada es un render de Blender (`blender/escena.py`), rotulado «Animación ilustrativa».
 
 ## Pendiente de confirmar con el cliente
@@ -46,7 +47,9 @@ uv run --with pymupdf --with pillow python -I tools/fotos.py ruta/al/Las_Aguilas
 - Si las 13 fotos marcadas `ref` son propias; la 40 trae marca de un banco de imágenes.
 - Permiso para mostrar marcas de terceros: BBVA (sucursal) y Volkswagen Group Academy (foto 35, hoy fuera de la página).
 - Nombres, clientes, fechas y ubicación de cada obra: el portafolio describe solo lo que se ve en cada foto.
-- Testimonios con permiso, correo Live y redes sociales oficiales (no hay ninguna enlazada).
+- Testimonios con permiso y redes sociales oficiales (no hay ninguna enlazada).
+- Que el 100 % de entregas a tiempo esté respaldado por la empresa antes de publicar.
+- El mapa corporativo marca varios estados; confirmar presencia o usar uno solo con Puebla y Veracruz.
 - Revisión legal del aviso de privacidad (versión breve en la página).
 
 ## Publicar

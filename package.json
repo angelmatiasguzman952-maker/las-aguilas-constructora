@@ -4,7 +4,7 @@
   "description": "Sitio estático de Las Águilas Constructora (HTML, CSS y JS). GitHub Pages publica la rama main tal cual.",
   "scripts": {
     "start": "esbuild --servedir=. --serve=127.0.0.1:4173",
-    "build": "rm -rf dist && esbuild src/main.js --bundle --minify --splitting --format=esm --target=es2021 --outdir=dist --entry-names=app --chunk-names=[name]-[hash] --legal-comments=none && node tools/html.mjs"
+    "build": "esbuild src/main.js --bundle --minify --splitting --format=esm --target=es2021 --outdir=dist --entry-names=app --chunk-names=[name]-[hash] --legal-comments=none --metafile=dist/meta.json && node tools/html.mjs"
   },
   "repository": {
     "type": "git",

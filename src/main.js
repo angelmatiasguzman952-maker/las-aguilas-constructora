@@ -85,28 +85,45 @@ const elige = (i, foco) => {
 tabs.forEach((t, i) => { t.onclick = () => elige(i); t.onkeydown = e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); elige((i + k + tabs.length) % tabs.length, true); } if (e.key === 'Home') { e.preventDefault(); elige(0, true); } if (e.key === 'End') { e.preventDefault(); elige(tabs.length - 1, true); } }; });
 
 /* ---------- proceso: la etapa que cruza el centro cambia el marco (dibujo -> obra) ---------- */
-const etapas = $$('.proc-et li'), capas = $$('.pm-capa'), pmRegla = $('.pm-regla'), pmN = $('.pm-n'), pmT = $('.pm-t'), cota = $('.pm-cota path');
+const etapas = $$('.proc-et li'), capas = $$('.pm-capa'), pmRegla = $('.pm-regla'), pmN = $('.pm-n'), pmT = $('.pm-t'), pmPie = $('.pm-pie'), cota = $('.pm-cota path');
 let etapa = 0;
 const pon = i => {
   if (i === etapa) return; const sube = i > etapa; etapas.forEach((e, n) => e.classList.toggle('on', n === i));
   capas.forEach((c, n) => { c.classList.remove('antes'); c.classList.toggle('on', n === i); if (n === etapa && sube) c.classList.add('antes'); if (!sube && n < i) c.classList.add('antes'); });
   if (sube && !still) { pmRegla.classList.remove('va'); void pmRegla.offsetWidth; pmRegla.classList.add('va'); }
-  etapa = i; pmN.textContent = String(i + 1).padStart(2, '0'); pmT.textContent = $('h3', etapas[i]).textContent;
+  etapa = i; pmN.textContent = String(i + 1).padStart(2, '0'); pmT.textContent = $('h3', etapas[i]).textContent; pmPie.textContent = etapas[i].dataset.pie || '';
 };
 etapas.forEach((e, i) => ScrollTrigger.create({ trigger: e, start: phone.matches ? 'top 75%' : 'top 55%', end: phone.matches ? 'bottom 75%' : 'bottom 55%', onToggle: s => s.isActive && pon(i) }));
 if (cota && !still) { cota.style.setProperty('--d', 1); ScrollTrigger.create({ trigger: '.proc', start: 'top 60%', once: true, onEnter: () => cota.style.setProperty('--d', 0) }); }
 
-/* ---------- maquinaria: en escritorio el carril avanza de lado con el desplazamiento; en telefono se desliza con el dedo ---------- */
-const maq = $('.maq'), track = $('.maq-track'), rail = $('.maq-rail');
-const horizontal = !still && !phone.matches && innerHeight > 560;
-raiz.classList.toggle('horizontal', horizontal);
-if (horizontal) {
-  let corre = 0;
-  const mide = () => { corre = Math.max(0, track.scrollWidth - innerWidth); maq.style.setProperty('--alto', `${innerHeight + corre}px`); };
-  mide(); addEventListener('resize', mide);
-  ScrollTrigger.create({ trigger: maq, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true, onRefresh: mide, onUpdate: s => { track.style.transform = `translate3d(${-s.progress * corre}px,0,0)`; } });
-  $$('.maq-b').forEach(b => b.onclick = () => { const paso = $('li', track).offsetWidth + 24, y = maq.offsetTop + clamp((scrollY - maq.offsetTop) + (+b.dataset.d) * paso, 0, corre); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' }); });
-} else $$('.maq-b').forEach(b => b.onclick = () => rail.scrollBy({ left: (+b.dataset.d) * $('li', track).offsetWidth, behavior: still ? 'auto' : 'smooth' }));
+/* ---------- maquinaria: carrusel continuo. Se pausa con el cursor, el foco, el boton o al arrastrar; con movimiento reducido no corre ---------- */
+const track = $('.maq-track'), rail = $('.maq-rail'), pausa = $('.maq-pausa');
+{
+  const orig = $$('li', track), copia = () => orig.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(i => { i.alt = ''; }); return c; });
+  track.append(...copia(), ...copia()); // tres vueltas: nunca se ve el final del carril
+  let x = 0, ancho = 0, visto = false, encima = false, foco = false, parado = still, arrastre = null;
+  const mide = () => { ancho = orig.reduce((w, li) => w + li.getBoundingClientRect().width, 0) + orig.length * (parseFloat(getComputedStyle(track).columnGap) || 0); };
+  const pon = () => { pausa.setAttribute('aria-pressed', parado); pausa.textContent = parado ? 'Reanudar carrusel' : 'Pausar carrusel'; };
+  const ajusta = () => { if (ancho) { x %= ancho; if (x > 0) x -= ancho; } track.style.transform = `translate3d(${x}px,0,0)`; };
+  new IntersectionObserver(e => { visto = e[0].isIntersecting; }).observe(rail);
+  new ResizeObserver(mide).observe(track); addEventListener('load', mide);
+  rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') encima = true; });
+  rail.addEventListener('pointerleave', () => { encima = false; });
+  rail.addEventListener('focusin', () => { foco = true; }); rail.addEventListener('focusout', () => { foco = false; });
+  rail.addEventListener('pointerdown', e => { arrastre = { x0: e.clientX, x }; rail.classList.add('arrastra'); rail.setPointerCapture(e.pointerId); });
+  rail.addEventListener('pointermove', e => { if (!arrastre) return; x = arrastre.x + e.clientX - arrastre.x0; ajusta(); });
+  const suelta = () => { arrastre = null; rail.classList.remove('arrastra'); };
+  rail.addEventListener('pointerup', suelta); rail.addEventListener('pointercancel', suelta);
+  rail.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); x += d * (orig[0].offsetWidth + 20); ajusta(); } });
+  pausa.onclick = () => { parado = !parado; pon(); }; pon();
+  gsap.ticker.add((t, d) => { if (!visto || parado || encima || foco || arrastre || document.hidden) return; x -= Math.min(d, 50) * .055; ajusta(); });
+}
+
+/* ---------- collage de entregas: cada foto se mueve a su propio ritmo dentro de su marco ---------- */
+if (!still) $$('.em').forEach(li => { const k = +li.dataset.prof || 0; ScrollTrigger.create({ trigger: li, start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: s => li.style.setProperty('--y', `${((s.progress - .5) * k).toFixed(2)}%`) }); });
+
+/* ---------- servicios: las fotos de las otras pestanas se piden de antemano, para no ver huecos al cambiar ---------- */
+setTimeout(() => $$('.sp[hidden] img').forEach(i => { i.loading = 'eager'; }), 2500);
 
 /* ---------- identidad: el aguila 3D se descarga solo cuando la seccion se acerca y el equipo puede ---------- */
 const tres = !still && !modesto && 'WebGL2RenderingContext' in window;

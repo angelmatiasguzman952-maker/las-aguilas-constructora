@@ -1,9 +1,10 @@
 # Extrae las 68 fotos del catalogo del cliente (bytes originales, sin recomprimir) y genera WebP para la web.
-# Uso: uv run --with pymupdf --with pillow python -I tools/fotos.py <catalogo.pdf>
+# Uso: uv run --with pymupdf --with pillow --with numpy python -I tools/fotos.py <catalogo.pdf>
 # Salida: assets/images/<carpeta>/original/NN-slug.jpg, assets/images/<carpeta>/NN-slug-{800,1600}.webp y src/catalogo.json
 import json, os, re, sys
+import numpy as np
 import pymupdf
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # n: (carpeta, slug, origen, alt). origen: obra = foto de obra; promo = pieza grafica con texto o montaje;
@@ -88,6 +89,36 @@ def captions(page):
         if m: out.append((int(m.group(1)), m.group(2).strip(), lines[k + 1].strip() if k + 1 < len(lines) else ''))
     return out
 
+# Mejora solo para los WebP (los originales quedan intactos). Clasica y determinista: mide cada foto y corrige
+# solo lo necesario, sin IA ni reescalado hacia arriba, sin tocar contenido.
+# 1. Balance de blancos: gray-world al 35 %, solo si el tinte es claro (6-20 %; mas fuerte suele ser luz real,
+#    p. ej. un atardecer) y con ganancia por canal limitada a +-6 %.
+# 2. Niveles: auto-levels por percentiles 0.5/99.5 de luminancia mezclado al 50 %, solo si el rango no llega a 4/250.
+# 3. Medios tonos: gamma suave (>=0.88) solo para fotos oscuras (luminancia media < 0.42).
+# 4. Contraste +4 % solo si la desviacion de luminancia es baja (< 52); saturacion hasta +9 % solo si la foto esta apagada.
+# 5. Ruido: si el ruido estimado (MAD del residuo de un filtro de mediana) pasa de 2.5, mediana 3x3 mezclada al 40 %.
+# 6. Nitidez DESPUES de reducir: mascara de enfoque moderada con umbral, para no realzar ruido ni bloques JPEG.
+def mejorar(im):
+    a = np.asarray(im, np.float32)
+    m = a.reshape(-1, 3).mean(0)
+    tinte = np.abs(m / m.mean() - 1).max()
+    if 0.06 < tinte < 0.20: a = a * np.clip(1 + 0.35 * (m.mean() / m - 1), 0.94, 1.06)
+    y = a @ np.float32([0.299, 0.587, 0.114])
+    lo, hi = np.percentile(y, (0.5, 99.5))
+    if (lo > 4 or hi < 250) and hi - lo > 40: a = 0.5 * a + 0.5 * (a - lo) * 255 / (hi - lo)
+    a = np.clip(a, 0, 255)
+    media = (a @ np.float32([0.299, 0.587, 0.114])).mean() / 255
+    if media < 0.42: a = 255 * (a / 255) ** max(0.88, np.log(0.45) / np.log(media))
+    im = Image.fromarray(a.round().astype(np.uint8))
+    g = np.asarray(im.convert('L'), np.float32)
+    if g.std() < 52: im = ImageEnhance.Contrast(im).enhance(1.04)
+    sat = np.asarray(im.convert('HSV'))[..., 1].mean() / 255
+    if sat < 0.30: im = ImageEnhance.Color(im).enhance(1 + min(0.09, (0.30 - sat) * 0.6))
+    med = im.filter(ImageFilter.MedianFilter(3))
+    ruido = 1.4826 * np.median(np.abs(g - np.asarray(med.convert('L'), np.float32)))
+    if ruido > 2.5: im = Image.blend(im, med, 0.4)
+    return im, ruido
+
 def main(pdf):
     doc, cat = pymupdf.open(pdf), []
     for page in doc:
@@ -102,10 +133,13 @@ def main(pdf):
             orig = os.path.join(RAIZ, 'assets/images', carpeta, 'original', f"{base}.{'jpg' if raw['ext'] == 'jpeg' else raw['ext']}")
             open(orig, 'wb').write(raw['image'])  # bytes del archivo incrustado, sin tocar
             im = Image.open(orig).convert('RGB')
-            for ancho in (800, 1600):
-                v = im.copy()
-                if v.width > ancho: v = v.resize((ancho, round(v.height * ancho / v.width)), Image.LANCZOS)
-                v.save(os.path.join(RAIZ, 'assets/images', carpeta, f'{base}-{ancho}.webp'), 'WEBP', quality=76, method=6)
+            mej, ruido = mejorar(im)
+            for ancho, calidad in ((800, 76), (1600, 80)):
+                v = mej.copy()
+                if v.width > ancho: v = v.resize((ancho, round(v.height * ancho / v.width)), Image.LANCZOS)  # nunca hacia arriba
+                escala = v.width / im.width
+                v = v.filter(ImageFilter.UnsharpMask(radius=0.8 if escala < 0.6 else 1.0, percent=45 if escala < 0.99 else 30, threshold=4 if ruido > 2.5 else 3))
+                v.save(os.path.join(RAIZ, 'assets/images', carpeta, f'{base}-{ancho}.webp'), 'WEBP', quality=calidad, method=6)
             cat.append({'n': n, 'carpeta': carpeta, 'archivo': base, 'origen': origen, 'titulo': titulo, 'pie': desc, 'alt': alt, 'w': im.width, 'h': im.height})
     assert len(cat) == 68 and len({c['n'] for c in cat}) == 68
     cat.sort(key=lambda c: c['n'])

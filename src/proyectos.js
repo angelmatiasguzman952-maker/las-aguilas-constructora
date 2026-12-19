@@ -45,7 +45,8 @@ const P = [
   [30, 'infraestructura', 'Camino de terracería', 'Compactación', 'Rodillo compactador sobre un camino de terracería.'],
   [7, 'civil', 'Trabajos de cimentación', 'Cimentación', 'Cuadrilla en la cimentación con camión mezclador al fondo.'],
 ];
-const SPAN = [7, 5, 4, 4, 4, 5, 7, 6, 6], AR = { 7: '3/2', 5: '4/5', 4: '1/1', 6: '4/3' }, LOTE = 9;
+// filas de alto parejo: 8 + 4 (la de 4 manda con 4/5), 4 + 8, 6 + 6
+const SPAN = [8, 4, 4, 8, 6, 6], AR = { 8: 'auto', 4: '4/5', 6: '4/3' }, LOTE = 12;
 const items = P.map(([f, c, t, int, d, pos = ''], id) => {
   if (Array.isArray(f)) return { id, c, t, int, d, pos, src: `img/${f[0]}`, set: '', w: f[1], h: f[2], alt: f[3], orig: 'Fotografía de obra' };
   const k = porN.get(f), r = a => `assets/images/${k.carpeta}/${k.archivo}-${a}.webp`;

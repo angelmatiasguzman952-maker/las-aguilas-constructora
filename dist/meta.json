@@ -1,0 +1,392 @@
+{
+  "inputs": {
+    "node_modules/lenis/dist/lenis.mjs": {
+      "bytes": 39827,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/gsap/gsap-core.js": {
+      "bytes": 172615,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/gsap/CSSPlugin.js": {
+      "bytes": 65156,
+      "imports": [
+        {
+          "path": "node_modules/gsap/gsap-core.js",
+          "kind": "import-statement",
+          "original": "./gsap-core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/gsap/index.js": {
+      "bytes": 664,
+      "imports": [
+        {
+          "path": "node_modules/gsap/gsap-core.js",
+          "kind": "import-statement",
+          "original": "./gsap-core.js"
+        },
+        {
+          "path": "node_modules/gsap/CSSPlugin.js",
+          "kind": "import-statement",
+          "original": "./CSSPlugin.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/gsap/Observer.js": {
+      "bytes": 26322,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/gsap/ScrollTrigger.js": {
+      "bytes": 113247,
+      "imports": [
+        {
+          "path": "node_modules/gsap/Observer.js",
+          "kind": "import-statement",
+          "original": "./Observer.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/base.js": {
+      "bytes": 1795,
+      "imports": [
+        {
+          "path": "node_modules/lenis/dist/lenis.mjs",
+          "kind": "import-statement",
+          "original": "lenis"
+        },
+        {
+          "path": "node_modules/gsap/index.js",
+          "kind": "import-statement",
+          "original": "gsap"
+        },
+        {
+          "path": "node_modules/gsap/ScrollTrigger.js",
+          "kind": "import-statement",
+          "original": "gsap/ScrollTrigger"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/portada.js": {
+      "bytes": 5999,
+      "imports": [
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/catalogo.json": {
+      "bytes": 21662,
+      "imports": []
+    },
+    "src/proyectos.js": {
+      "bytes": 12465,
+      "imports": [
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/catalogo.json",
+          "kind": "import-statement",
+          "original": "./catalogo.json"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/cotizador.js": {
+      "bytes": 10659,
+      "imports": [
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/datos.js": {
+      "bytes": 228,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/three/build/three.core.js": {
+      "bytes": 1474799,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/three/build/three.module.js": {
+      "bytes": 658900,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        },
+        {
+          "path": "node_modules/three/build/three.core.js",
+          "kind": "import-statement",
+          "original": "./three.core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/nucleo.js": {
+      "bytes": 3064,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        },
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/loaders/SVGLoader.js": {
+      "bytes": 75966,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+      "bytes": 39153,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/plumas.json": {
+      "bytes": 906,
+      "imports": []
+    },
+    "src/escenas.js": {
+      "bytes": 4677,
+      "imports": [
+        {
+          "path": "src/nucleo.js",
+          "kind": "import-statement",
+          "original": "./nucleo.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/loaders/SVGLoader.js",
+          "kind": "import-statement",
+          "original": "three/addons/loaders/SVGLoader.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "kind": "import-statement",
+          "original": "three/addons/utils/BufferGeometryUtils.js"
+        },
+        {
+          "path": "src/plumas.json",
+          "kind": "import-statement",
+          "original": "./plumas.json"
+        },
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/nucleo.js",
+          "kind": "import-statement",
+          "original": "./nucleo.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/main.js": {
+      "bytes": 14805,
+      "imports": [
+        {
+          "path": "src/base.js",
+          "kind": "import-statement",
+          "original": "./base.js"
+        },
+        {
+          "path": "src/portada.js",
+          "kind": "import-statement",
+          "original": "./portada.js"
+        },
+        {
+          "path": "src/proyectos.js",
+          "kind": "import-statement",
+          "original": "./proyectos.js"
+        },
+        {
+          "path": "src/cotizador.js",
+          "kind": "import-statement",
+          "original": "./cotizador.js"
+        },
+        {
+          "path": "src/datos.js",
+          "kind": "import-statement",
+          "original": "./datos.js"
+        },
+        {
+          "path": "src/escenas.js",
+          "kind": "dynamic-import",
+          "original": "./escenas.js"
+        }
+      ],
+      "format": "cjs"
+    }
+  },
+  "outputs": {
+    "dist/app.js": {
+      "imports": [
+        {
+          "path": "dist/chunk-4VSP7ZYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "dist/escenas-RNJIYO6U.js",
+          "kind": "dynamic-import"
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "entryPoint": "src/main.js",
+      "inputs": {
+        "src/portada.js": {
+          "bytesInOutput": 3312
+        },
+        "src/catalogo.json": {
+          "bytesInOutput": 17306
+        },
+        "src/proyectos.js": {
+          "bytesInOutput": 10503
+        },
+        "src/cotizador.js": {
+          "bytesInOutput": 8016
+        },
+        "src/datos.js": {
+          "bytesInOutput": 26
+        },
+        "src/main.js": {
+          "bytesInOutput": 9610
+        }
+      },
+      "bytes": 48941
+    },
+    "dist/escenas-RNJIYO6U.js": {
+      "imports": [
+        {
+          "path": "dist/chunk-4VSP7ZYT.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "aguila",
+        "arma",
+        "render",
+        "start"
+      ],
+      "entryPoint": "src/escenas.js",
+      "inputs": {
+        "node_modules/three/build/three.core.js": {
+          "bytesInOutput": 385255
+        },
+        "node_modules/three/build/three.module.js": {
+          "bytesInOutput": 367039
+        },
+        "src/nucleo.js": {
+          "bytesInOutput": 1987
+        },
+        "node_modules/three/examples/jsm/loaders/SVGLoader.js": {
+          "bytesInOutput": 24818
+        },
+        "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+          "bytesInOutput": 1676
+        },
+        "src/plumas.json": {
+          "bytesInOutput": 920
+        },
+        "src/escenas.js": {
+          "bytesInOutput": 2922
+        }
+      },
+      "bytes": 784793
+    },
+    "dist/chunk-4VSP7ZYT.js": {
+      "imports": [],
+      "exports": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s"
+      ],
+      "inputs": {
+        "node_modules/gsap/gsap-core.js": {
+          "bytesInOutput": 52642
+        },
+        "node_modules/gsap/CSSPlugin.js": {
+          "bytesInOutput": 19055
+        },
+        "node_modules/gsap/index.js": {
+          "bytesInOutput": 79
+        },
+        "node_modules/gsap/Observer.js": {
+          "bytesInOutput": 9187
+        },
+        "node_modules/gsap/ScrollTrigger.js": {
+          "bytesInOutput": 35002
+        },
+        "node_modules/lenis/dist/lenis.mjs": {
+          "bytesInOutput": 23008
+        },
+        "src/base.js": {
+          "bytesInOutput": 972
+        }
+      },
+      "bytes": 140518
+    }
+  }
+}
