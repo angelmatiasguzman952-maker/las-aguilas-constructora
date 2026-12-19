@@ -132,15 +132,18 @@ def main(pdf):
             os.makedirs(os.path.join(RAIZ, 'assets/images', carpeta, 'original'), exist_ok=True)
             orig = os.path.join(RAIZ, 'assets/images', carpeta, 'original', f"{base}.{'jpg' if raw['ext'] == 'jpeg' else raw['ext']}")
             open(orig, 'wb').write(raw['image'])  # bytes del archivo incrustado, sin tocar
-            im = Image.open(orig).convert('RGB')
-            mej, ruido = mejorar(im)
+            # si hay una version escalada con IA (Canva, 4x) en <carpeta>/ia/, las versiones web salen de ella sin mas ajustes
+            ia = os.path.join(RAIZ, 'assets/images', carpeta, 'ia', base + '.jpg')
+            escalada = os.path.exists(ia)
+            im = Image.open(ia if escalada else orig).convert('RGB')
+            mej, ruido = (im, 0) if escalada else mejorar(im)
             for ancho, calidad in ((800, 76), (1600, 80)):
                 v = mej.copy()
                 if v.width > ancho: v = v.resize((ancho, round(v.height * ancho / v.width)), Image.LANCZOS)  # nunca hacia arriba
                 escala = v.width / im.width
                 v = v.filter(ImageFilter.UnsharpMask(radius=0.8 if escala < 0.6 else 1.0, percent=45 if escala < 0.99 else 30, threshold=4 if ruido > 2.5 else 3))
                 v.save(os.path.join(RAIZ, 'assets/images', carpeta, f'{base}-{ancho}.webp'), 'WEBP', quality=calidad, method=6)
-            cat.append({'n': n, 'carpeta': carpeta, 'archivo': base, 'origen': origen, 'titulo': titulo, 'pie': desc, 'alt': alt, 'w': im.width, 'h': im.height})
+            cat.append({'n': n, 'carpeta': carpeta, 'archivo': base, 'origen': origen, 'titulo': titulo, 'pie': desc, 'alt': alt, 'w': im.width, 'h': im.height, **({'ia': True} if escalada else {})})
     assert len(cat) == 68 and len({c['n'] for c in cat}) == 68
     cat.sort(key=lambda c: c['n'])
     json.dump(cat, open(os.path.join(RAIZ, 'src/catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

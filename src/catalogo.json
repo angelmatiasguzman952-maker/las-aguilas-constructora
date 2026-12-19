@@ -700,8 +700,9 @@
   "titulo": "Acabados interiores",
   "pie": "Pavimento modular, puertas de madera y detalles de iluminación.",
   "alt": "Pasillo con piso modular y puertas de madera",
-  "w": 799,
-  "h": 1066
+  "w": 3196,
+  "h": 4264,
+  "ia": true
  },
  {
   "n": 65,

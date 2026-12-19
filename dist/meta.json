@@ -92,7 +92,7 @@
       "format": "esm"
     },
     "src/catalogo.json": {
-      "bytes": 21662,
+      "bytes": 21678,
       "imports": []
     },
     "src/proyectos.js": {
@@ -284,7 +284,7 @@
           "bytesInOutput": 3312
         },
         "src/catalogo.json": {
-          "bytesInOutput": 17306
+          "bytesInOutput": 17313
         },
         "src/proyectos.js": {
           "bytesInOutput": 10503
@@ -299,7 +299,7 @@
           "bytesInOutput": 9610
         }
       },
-      "bytes": 48941
+      "bytes": 48948
     },
     "dist/escenas-RNJIYO6U.js": {
       "imports": [
