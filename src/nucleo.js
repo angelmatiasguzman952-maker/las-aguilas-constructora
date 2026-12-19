@@ -10,9 +10,9 @@ export function start() {
   try { gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { return false; }
   gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.setPixelRatio(1);
   gl.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.remove('tres'); });
-  const s = new T.Scene(), p = new T.PMREMGenerator(gl); s.background = new T.Color('#39424d');
+  const s = new T.Scene(), p = new T.PMREMGenerator(gl); s.background = new T.Color('#14171c');
   const panel = (c, i, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  panel('#ffffff', 9, 7, 3, 0, 8, 1); panel('#dfe9ff', 5, 2, 8, -8, 2, 3); panel('#ffe9cc', 5, 2, 7, 8, 2, -2); panel('#ffffff', 2.4, 9, 2, 0, 1, 9); panel('#a9c2ff', 2.2, 6, 2, -3, 3, -9); panel('#8d97a3', 1, 14, 14, 0, -7, 0);
+  panel('#ffffff', 11, 9, 2.2, 0, 8, 2); panel('#eef3ff', 7, 1.2, 10, -8, 2, 3); panel('#fff0da', 6, 1.6, 9, 8, 2, 0); panel('#ffffff', 1.6, 12, .8, 0, 0, 9); panel('#ffffff', 3, 10, .5, 0, -3, 8); panel('#9db8ff', 2.5, 7, 1.5, -4, 4, -9); panel('#3a4048', 1, 14, 14, 0, -7, 0);
   env = p.fromScene(s, .035).texture; p.dispose(); return true;
 }
 export function scene(canvas, { fov = 32, z = 10, key = 2.4 } = {}) {

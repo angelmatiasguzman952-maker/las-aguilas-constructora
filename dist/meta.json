@@ -60,7 +60,7 @@
       "format": "esm"
     },
     "src/base.js": {
-      "bytes": 1795,
+      "bytes": 1923,
       "imports": [
         {
           "path": "node_modules/lenis/dist/lenis.mjs",
@@ -81,7 +81,7 @@
       "format": "esm"
     },
     "src/portada.js": {
-      "bytes": 5999,
+      "bytes": 3059,
       "imports": [
         {
           "path": "src/base.js",
@@ -149,7 +149,7 @@
       "format": "esm"
     },
     "src/nucleo.js": {
-      "bytes": 3064,
+      "bytes": 3113,
       "imports": [
         {
           "path": "node_modules/three/build/three.module.js",
@@ -186,12 +186,23 @@
       ],
       "format": "esm"
     },
+    "node_modules/three/examples/jsm/modifiers/TessellateModifier.js": {
+      "bytes": 7080,
+      "imports": [
+        {
+          "path": "node_modules/three/build/three.module.js",
+          "kind": "import-statement",
+          "original": "three"
+        }
+      ],
+      "format": "esm"
+    },
     "src/plumas.json": {
       "bytes": 906,
       "imports": []
     },
     "src/escenas.js": {
-      "bytes": 4677,
+      "bytes": 6342,
       "imports": [
         {
           "path": "src/nucleo.js",
@@ -207,6 +218,11 @@
           "path": "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
           "kind": "import-statement",
           "original": "three/addons/utils/BufferGeometryUtils.js"
+        },
+        {
+          "path": "node_modules/three/examples/jsm/modifiers/TessellateModifier.js",
+          "kind": "import-statement",
+          "original": "three/addons/modifiers/TessellateModifier.js"
         },
         {
           "path": "src/plumas.json",
@@ -227,7 +243,7 @@
       "format": "esm"
     },
     "src/main.js": {
-      "bytes": 14805,
+      "bytes": 15545,
       "imports": [
         {
           "path": "src/base.js",
@@ -267,11 +283,11 @@
     "dist/app.js": {
       "imports": [
         {
-          "path": "dist/chunk-4VSP7ZYT.js",
+          "path": "dist/chunk-BYJOBRPK.js",
           "kind": "import-statement"
         },
         {
-          "path": "dist/escenas-RNJIYO6U.js",
+          "path": "dist/escenas-EMTN6AZ5.js",
           "kind": "dynamic-import"
         }
       ],
@@ -281,30 +297,30 @@
       "entryPoint": "src/main.js",
       "inputs": {
         "src/portada.js": {
-          "bytesInOutput": 3312
+          "bytesInOutput": 1918
         },
         "src/catalogo.json": {
-          "bytesInOutput": 17432
+          "bytesInOutput": 17431
         },
         "src/proyectos.js": {
-          "bytesInOutput": 10503
+          "bytesInOutput": 10502
         },
         "src/cotizador.js": {
-          "bytesInOutput": 8016
+          "bytesInOutput": 8000
         },
         "src/datos.js": {
-          "bytesInOutput": 26
+          "bytesInOutput": 25
         },
         "src/main.js": {
-          "bytesInOutput": 9610
+          "bytesInOutput": 10036
         }
       },
-      "bytes": 49067
+      "bytes": 48080
     },
-    "dist/escenas-RNJIYO6U.js": {
+    "dist/escenas-EMTN6AZ5.js": {
       "imports": [
         {
-          "path": "dist/chunk-4VSP7ZYT.js",
+          "path": "dist/chunk-BYJOBRPK.js",
           "kind": "import-statement"
         }
       ],
@@ -317,30 +333,33 @@
       "entryPoint": "src/escenas.js",
       "inputs": {
         "node_modules/three/build/three.core.js": {
-          "bytesInOutput": 385255
+          "bytesInOutput": 385209
         },
         "node_modules/three/build/three.module.js": {
-          "bytesInOutput": 367039
+          "bytesInOutput": 367209
         },
         "src/nucleo.js": {
-          "bytesInOutput": 1987
+          "bytesInOutput": 2026
         },
         "node_modules/three/examples/jsm/loaders/SVGLoader.js": {
-          "bytesInOutput": 24818
+          "bytesInOutput": 24708
         },
         "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
-          "bytesInOutput": 1676
+          "bytesInOutput": 1669
+        },
+        "node_modules/three/examples/jsm/modifiers/TessellateModifier.js": {
+          "bytesInOutput": 2435
         },
         "src/plumas.json": {
           "bytesInOutput": 920
         },
         "src/escenas.js": {
-          "bytesInOutput": 2922
+          "bytesInOutput": 3902
         }
       },
-      "bytes": 784793
+      "bytes": 788246
     },
-    "dist/chunk-4VSP7ZYT.js": {
+    "dist/chunk-BYJOBRPK.js": {
       "imports": [],
       "exports": [
         "a",
@@ -360,8 +379,7 @@
         "o",
         "p",
         "q",
-        "r",
-        "s"
+        "r"
       ],
       "inputs": {
         "node_modules/gsap/gsap-core.js": {
@@ -383,10 +401,10 @@
           "bytesInOutput": 23008
         },
         "src/base.js": {
-          "bytesInOutput": 972
+          "bytesInOutput": 862
         }
       },
-      "bytes": 140518
+      "bytes": 140400
     }
   }
 }

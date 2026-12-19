@@ -87,12 +87,12 @@ h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.01em;line-height:1.15
 
 /* ===== portada ===== */
 .hero{position:relative;height:100vh;height:100svh;background:var(--carbon);color:var(--papel)}
-.secuencia .hero{height:330vh}
+
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:paint}
 .hero-poster,.hero-video,.hero-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.84) contrast(1.06)}
 .hero-video,.hero-canvas{opacity:0;transition:opacity .6s}
 .hero-video.on,.hero-canvas.on{opacity:1}
-.secuencia .hero-poster{visibility:hidden}
+
 .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,#0b0d10d9 0%,#0b0d1066 38%,#0b0d1000 62%),linear-gradient(0deg,#0b0d10e6 0%,#0b0d1000 48%),linear-gradient(180deg,#0b0d1099 0%,#0b0d1000 22%)}
 .hero-copy{position:absolute;left:var(--m);right:var(--m);bottom:clamp(64px,10vh,120px);z-index:2}
 .hero-h{font-size:clamp(3.2rem,10.6vw,11.75rem);font-weight:700;line-height:.86;letter-spacing:-.045em}
@@ -245,7 +245,6 @@ html:not(.tres) .say{grid-column:7/13}
 .pm-capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease-io)}
 .pm-capa.on,.pm-capa.antes{clip-path:inset(0)}
 .pm-capa.antes{transition:none}
-.pm-capa:nth-child(-n+2){object-fit:contain;background:#fff;padding:3%}
 .pm-regla{position:absolute;left:0;right:0;top:100%;height:2px;background:var(--ambar);z-index:2;opacity:0}
 .pm-regla.va{animation:regla 1.1s var(--ease-io)}
 @keyframes regla{0%{top:100%;opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
@@ -626,12 +625,10 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--ambar);height:28
 }
 
 /* ===== movimiento reducido ===== */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .load{display:none!important}
-  .js [data-r],.js [data-w] .w>span,.js [data-img] img,.js .pc-li .pc-img,.js .pc-li .pc-txt{opacity:1!important;transform:none!important;clip-path:none!important}
-  .po-plano,.po-regla{display:none}
-}
+/* movimiento reducido (sin la clase «anima») */
+html:not(.anima) *,html:not(.anima) *::before,html:not(.anima) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html:not(.anima) .load{display:none!important}
+html.js:not(.anima) [data-r],html.js:not(.anima) [data-w] .w>span,html.js:not(.anima) [data-img] img,html.js:not(.anima) .pc-li .pc-img,html.js:not(.anima) .pc-li .pc-txt{opacity:1!important;transform:none!important;clip-path:none!important}
 @media print{.top,.load,.hero-canvas,.hero-video,dialog{display:none!important}.hero{height:auto}.hero-stage{position:relative}}
 
 /* entrada de la portada: arranca sola (sin esperar al script); si hay pantalla de carga, espera a que se retire */
@@ -658,7 +655,7 @@ figcaption{font-size:15px}
 .brand img{width:clamp(160px,14vw,220px)}
 
 /* portada: menos azul, mas detalle de la obra; recorrido mas corto */
-.secuencia .hero{height:250vh}
+
 .hero-poster,.hero-video,.hero-canvas{filter:saturate(.8) brightness(.97) contrast(1.06) sepia(.06)}
 .hero-veil{background:linear-gradient(90deg,#0b0d10d1 0%,#0b0d1059 34%,#0b0d1000 58%),linear-gradient(0deg,#0b0d10e0 0%,#0b0d1000 44%),linear-gradient(180deg,#0b0d10b3 0%,#0b0d1000 20%)}
 .hero-sub{font-size:clamp(18px,1.4vw,22px);color:#f1f0ec}
@@ -814,7 +811,6 @@ figcaption{font-size:15px}
   .cd-tel{grid-column:1/-1}
   .pie-nombre{font-size:16vw}
 }
-@media(prefers-reduced-motion:reduce){.em img{transform:none!important}}
 .em9{grid-column:1/7}@media(max-width:900px){.em9{grid-column:1/5}}
 .proy-grid{align-items:stretch}
 .pc-sec{grid-column:5/7}.pc-srv{grid-column:7/9}.pc-con{grid-column:9/13}
@@ -822,3 +818,52 @@ figcaption{font-size:15px}
 .pc-txt{flex-wrap:wrap;row-gap:4px}
 @media(max-width:900px){.tres .lema b,.tres .lema span{white-space:normal;overflow-wrap:anywhere}}
 @media(max-width:1100px){.proc-top{display:block}.proc-nota{margin-top:18px}}
+
+/* ======================================================================
+   Animaciones que corren solas, casco y collage
+   ====================================================================== */
+.anima-btn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;min-height:52px;padding:0 24px;background:var(--ambar);color:var(--tinta);font-weight:700;border-radius:2px;white-space:nowrap}
+.hero-canvas{display:none}
+.tres .eagle{height:100vh;height:100svh}
+.tres .eagle .pin{position:relative;height:100%}
+
+.proc-pin{position:static}
+.proc-in{align-items:start;margin-top:clamp(32px,4vw,56px)}
+.proc-izq{grid-column:1/6}
+.proc-et li,.proc-et li:last-child{min-height:0;padding-block:16px;cursor:pointer}
+.proc-et li p{display:grid;max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .5s var(--ease),opacity .4s,margin .5s}
+.proc-et li.on p{max-height:8em;opacity:1;margin-top:12px}
+.proc-marco{position:relative;top:0;margin-top:0;grid-column:7/13;height:min(48vw,66svh)}
+.proc-pausa{grid-column:1/6;grid-row:2;justify-self:start;min-height:44px;padding:0 18px;background:var(--estructura2);color:var(--papel);font-weight:600;font-size:15px}
+.proc-marco{grid-row:1/3}
+
+.casco-fila{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(28px,5vw,90px);padding-block:clamp(48px,6vw,100px) 0}
+.casco{width:100%;max-width:760px;justify-self:center;filter:drop-shadow(0 34px 30px #000a)}
+html.anima .casco.in{animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -16px;rotate:-1.2deg}}
+.casco-fila dl{display:flex;flex-direction:column}
+.casco-fila dd{font:700 clamp(5rem,13vw,14rem)/.85 var(--f-d);letter-spacing:-.055em}
+.casco-fila small{display:block;font-size:.2em;font-weight:400;letter-spacing:-.02em;margin-bottom:.3em;color:var(--ambar)}
+.casco-fila dt{margin-top:20px;font-size:clamp(22px,2.4vw,40px);line-height:1.2;font-weight:500;max-width:15em}
+.cif-nota{margin-top:28px}
+
+.cifras{padding-bottom:0}
+.entregas{position:relative;margin-top:clamp(56px,6vw,100px);display:grid;align-items:end;min-height:100vh;min-height:100svh;color:#fff}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:6px}
+.collage img{width:100%;height:100%;object-fit:cover;min-height:0}
+.collage::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0a0d12e6 0,#0a0d1299 42%,#0a0d1200 82%)}
+.ent-txt{position:relative;width:100%;padding-block:40vh clamp(48px,6vw,100px);margin:0}
+.ent-txt dd{font:700 clamp(7rem,21vw,23rem)/.82 var(--f-d);letter-spacing:-.05em;white-space:nowrap}
+.ent-txt dt{margin-top:24px;font-size:clamp(26px,3.2vw,52px);font-weight:500;line-height:1.15}
+
+@media(max-width:1100px){.proc-izq,.proc-pausa{grid-column:1/-1}.proc-marco{grid-column:1/-1;grid-row:auto;height:auto;aspect-ratio:4/3}.proc-pausa{grid-row:auto}}
+@media(max-width:900px){
+  .tres .eagle{height:100svh}
+  .proc-in{display:flex;flex-direction:column;gap:20px}
+  .proc-marco{position:relative;top:0;width:100%;margin:0;order:-1;aspect-ratio:4/3;height:auto}
+  .proc-izq{display:block}
+  .casco-fila{grid-template-columns:1fr}
+  .collage{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr)}
+  .ent-txt dd{font-size:28vw}
+  .anima-btn{bottom:12px}
+}

@@ -17,7 +17,7 @@ Después de cambiar `src/` hay que correr `npm run build` y subir también `inde
 - `src/index.html`: el contenido. Las fotos del catálogo se escriben como `<!--foto:NN|sizes|clase-->` y `tools/html.mjs` las cambia por su `<img>` con `srcset`, medidas y texto alternativo. **No editar `index.html` a mano**: se sobrescribe.
 - `styles.css`: todo el diseño (tokens al inicio).
 - `src/main.js`: arranque, entradas, encabezado, menú, servicios, proceso, maquinaria, contacto.
-- `src/portada.js`: pantalla de carga (porcentaje real) y portada: secuencia de 75 cuadros ligada al desplazamiento en escritorio (`v/seq/`), video en bucle en teléfono (`v/movil.*`), imagen fija con movimiento reducido o datos limitados.
+- `src/portada.js`: pantalla de carga y portada: la obra se levanta sola en un video en bucle (`v/escritorio.mp4` o `v/movil.*`). Con «reducir movimiento» activado en el equipo se ve quieta y aparece el botón «Ver con animaciones».
 - `src/escenas.js`, `src/nucleo.js`: el águila 3D del logo (Three.js). Se descarga aparte y solo cuando la sección se acerca.
 - `src/proyectos.js`: portafolio, filtros y ficha (galería).
 - `src/cotizador.js`: cotizador en 5 pasos; arma el mensaje de WhatsApp. No calcula precios.

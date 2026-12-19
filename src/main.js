@@ -93,7 +93,15 @@ const pon = i => {
   if (sube && !still) { pmRegla.classList.remove('va'); void pmRegla.offsetWidth; pmRegla.classList.add('va'); }
   etapa = i; pmN.textContent = String(i + 1).padStart(2, '0'); pmT.textContent = $('h3', etapas[i]).textContent; pmPie.textContent = etapas[i].dataset.pie || '';
 };
-etapas.forEach((e, i) => ScrollTrigger.create({ trigger: e, start: phone.matches ? 'top 75%' : 'top 55%', end: phone.matches ? 'bottom 75%' : 'bottom 55%', onToggle: s => s.isActive && pon(i) }));
+{
+  const sec = $('.proc'), bp = $('.proc-pausa'); let visto = false, encima = false, parado = still, t = 0;
+  const pintaPausa = () => { bp.setAttribute('aria-pressed', parado); bp.textContent = parado ? 'Reanudar' : 'Pausar'; };
+  new IntersectionObserver(e => { visto = e[0].isIntersecting; }, { threshold: .25 }).observe(sec);
+  etapas.forEach((e, i) => { e.tabIndex = 0; const elegir = () => { pon(i); t = 0; }; e.addEventListener('click', elegir); e.addEventListener('focus', elegir); e.addEventListener('keydown', k => { if (k.key === 'Enter') elegir(); }); });
+  $('.proc-et').addEventListener('pointerenter', () => { encima = true; }); $('.proc-et').addEventListener('pointerleave', () => { encima = false; });
+  bp.onclick = () => { parado = !parado; pintaPausa(); }; pintaPausa();
+  gsap.ticker.add((_, d) => { if (!visto || parado || encima) return; t += d; if (t > 3600) { t = 0; pon((etapa + 1) % etapas.length); } });
+}
 if (cota && !still) { cota.style.setProperty('--d', 1); ScrollTrigger.create({ trigger: '.proc', start: 'top 60%', once: true, onEnter: () => cota.style.setProperty('--d', 0) }); }
 
 /* ---------- maquinaria: carrusel continuo. Se pausa con el cursor, el foco, el boton o al arrastrar; con movimiento reducido no corre ---------- */
@@ -119,14 +127,11 @@ const track = $('.maq-track'), rail = $('.maq-rail'), pausa = $('.maq-pausa');
   gsap.ticker.add((t, d) => { if (!visto || parado || encima || foco || arrastre || document.hidden) return; x -= Math.min(d, 50) * .055; ajusta(); });
 }
 
-/* ---------- collage de entregas: cada foto se mueve a su propio ritmo dentro de su marco ---------- */
-if (!still) $$('.em').forEach(li => { const k = +li.dataset.prof || 0; ScrollTrigger.create({ trigger: li, start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: s => li.style.setProperty('--y', `${((s.progress - .5) * k).toFixed(2)}%`) }); });
-
 /* ---------- servicios: las fotos de las otras pestanas se piden de antemano, para no ver huecos al cambiar ---------- */
 setTimeout(() => $$('.sp[hidden] img').forEach(i => { i.loading = 'eager'; }), 2500);
 
 /* ---------- identidad: el aguila 3D se descarga solo cuando la seccion se acerca y el equipo puede ---------- */
-const tres = !still && !modesto && 'WebGL2RenderingContext' in window;
+const tres = !modesto && 'WebGL2RenderingContext' in window; // con movimiento reducido se ve armada y quieta
 raiz.classList.toggle('tres', tres);
 if (tres) {
   const sec = $('.eagle');
@@ -170,6 +175,10 @@ if (fino && !still) $$('.btn').forEach(b => { b.addEventListener('pointermove', 
 
 proyectos(); cotizador(); ScrollTrigger.refresh();
 }
+
+/* ---------- el equipo pide menos movimiento: se respeta, y el visitante puede activarlo ---------- */
+const ab = $('.anima-btn');
+if (still && matchMedia('(prefers-reduced-motion: reduce)').matches) { ab.hidden = false; ab.onclick = () => { try { localStorage.setItem('anima', '1'); } catch { } location.reload(); }; }
 
 /* ---------- arranque ---------- */
 portada();

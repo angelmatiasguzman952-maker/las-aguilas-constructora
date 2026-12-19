@@ -9,7 +9,8 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const soft = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const seg = (p, a, b) => clamp((p - a) / (b - a));
 export const lerp = (a, b, t) => a + (b - a) * t;
-export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// «still»: el equipo pide menos movimiento y el visitante no ha pulsado «Ver con animaciones» (la clase la pone index.html)
+export const still = !document.documentElement.classList.contains('anima');
 export const phone = matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
 export const fino = matchMedia('(pointer:fine)').matches;
 // Equipo modesto o datos limitados: sin 3D ni secuencias pesadas.
