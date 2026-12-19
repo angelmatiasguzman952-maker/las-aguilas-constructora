@@ -1,65 +1,163 @@
-import { $, $$, lenis, ir } from './base.js';
-import { start, render, clamp, still, phone } from './nucleo.js';
-import { listo } from './portada.js';
-import { aguila, arma } from './escenas.js';
-import { secciones, maqueta, pendientes } from './secciones.js';
-const raiz = document.documentElement, tres = start(); raiz.classList.add('js'); raiz.classList.toggle('tres', tres); raiz.classList.toggle('calma', still);
+import { $, $$, gsap, ScrollTrigger, still, phone, fino, modesto, clamp, ir, lenis } from './base.js';
+import { carga, portada } from './portada.js';
+import { proyectos } from './proyectos.js';
+import { cotizador, WA } from './cotizador.js';
+import { opiniones, correoLive } from './datos.js';
+const raiz = document.documentElement, hoy = new Date().getFullYear(), anios = hoy - 2009;
+raiz.classList.add('js');
 
-/* carga: el aguila se dibuja mientras llega el video */
-const min = new Promise(r => setTimeout(r, still ? 0 : 900)), max = new Promise(r => setTimeout(r, 3500));
-Promise.race([Promise.all([min, listo()]), max]).then(() => { raiz.classList.remove('cargando'); raiz.classList.add('lista'); setTimeout(() => $('.load').remove(), 1400); });
-if (tres) setTimeout(aguila, 1200);
-pendientes();
+/* ---------- datos que dependen de la fecha ---------- */
+$$('[data-anios]').forEach(e => { e.textContent = anios; if (e.dataset.n) e.dataset.n = anios; });
+$$('.anio-hoy').forEach(e => { e.textContent = hoy; e.setAttribute?.('datetime', hoy); });
 
-/* titulares por palabras */
+/* ---------- titulares por palabras (la mascara las sube una a una) ---------- */
 $$('[data-w]').forEach(h => {
   const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n = []; while (w.nextNode()) n.push(w.currentNode); let i = 0;
   n.forEach(t => { if (t.parentElement.tagName === 'EM') return; const f = document.createDocumentFragment(); t.data.split(/(\s+)/).forEach(s => { if (!s.trim()) { f.append(s); return; } const a = document.createElement('span'), b = document.createElement('span'); a.className = 'w'; b.textContent = s; b.style.setProperty('--i', i++); a.append(b); f.append(a); }); t.replaceWith(f); });
 });
 
-const works = $('.works'), list = $('.rail ul'), cards = $$('.rail li'), top = $('#top'), hero = $('.hero'); let run = 0, pin = false, alto = 0;
-function measure() {
-  alto = hero.offsetHeight; pin = !phone.matches && !still && innerHeight > 600; works.classList.toggle('pinned', pin); list.style.transform = '';
-  run = pin ? list.scrollWidth - innerWidth : 0; $('.rail').scrollLeft = 0; works.style.setProperty('--len', `${innerHeight + run}px`); pos = -1;
-}
-const stage = $('.stage'); let sale = 0, pos = -1, ant = 0, sk = 0, vel = 0;
-function cada(dt) {
-  const y = scrollY; vel += ((y - ant) / Math.max(dt, .008) - vel) * Math.min(1, dt * 10); ant = y;
-  const mov = y !== pos || Math.abs(vel) > 2; if (!mov) return; pos = y; secciones();
-  top.classList.toggle('solid', y > alto - innerHeight * .96);
-  if (!still) { const k = clamp((y - alto + innerHeight) / innerHeight); if (k !== sale) { sale = k; stage.style.transform = k ? `translateY(${k * 34}%)` : ''; stage.style.opacity = 1 - k * .75; } }
-  if (!pin) return; const r = works.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
-    list.style.transform = `translate3d(${-clamp(-r.top, 0, run)}px,0,0)`; sk += (clamp(vel / 2600, -1, 1) - sk) * .2;
-    const rs = cards.map(c => c.offsetLeft + c.offsetWidth / 2); const x = clamp(-r.top, 0, run);
-    cards.forEach((c, i) => { const k = clamp((rs[i] - x - innerWidth / 2) / innerWidth, -1, 1); c.style.transform = `perspective(1300px) translateZ(${-Math.abs(k) * 130}px) rotateY(${-k * 26}deg) skewX(${-sk * 3.5}deg)`; c.firstElementChild.style.objectPosition = `${50 + k * 38}% 50%`; });
-}
-addEventListener('resize', (w => () => { if (innerWidth !== w || !phone.matches) { w = innerWidth; measure(); } })(innerWidth)); measure(); document.fonts?.ready.then(measure); addEventListener('load', measure);
-let last = 0;
-requestAnimationFrame(function f(t) { const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; lenis?.raf(t); cada(dt); if (tres) render(t / 1000, dt); requestAnimationFrame(f); });
+/* ---------- entradas al aparecer y cifras que cuentan ---------- */
+const io = new IntersectionObserver(es => {
+  let k = 0; es.forEach(e => {
+    if (!e.isIntersecting) return; const el = e.target; el.style.setProperty('--d', `${(k++ % 4) * .08}s`); el.classList.add('in'); io.unobserve(el);
+    const n = $('[data-n]', el); if (n && !still) cuenta(n);
+  });
+}, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('[data-r],[data-w],[data-img]').forEach(e => io.observe(e));
+function cuenta(el) { const fin = +el.dataset.n, o = { x: 0 }; gsap.to(o, { x: fin, duration: fin > 1000 ? 2.4 : 1.8, ease: 'expo.out', onUpdate: () => { el.textContent = Math.round(o.x).toLocaleString('es-MX'); } }); }
 
-/* entradas y cifras */
-const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
-  e.target.style.setProperty('--d', `${i * .08}s`); e.target.classList.add('in'); io.unobserve(e.target); const n = $('[data-n]', e.target); if (n && !still) count(n);
-}), { threshold: .2 });
-$$('[data-r],[data-w]').forEach(e => io.observe(e));
-function count(el) { const end = +el.dataset.n, t0 = performance.now(); (function f(t) { const k = clamp((t - t0) / 1900); el.textContent = Math.round(end * (1 - (1 - k) ** 4)).toLocaleString('es-MX'); if (k < 1) requestAnimationFrame(f); })(t0); }
+/* ---------- encabezado: transparente sobre la portada, solido despues; seccion activa ---------- */
+const top = $('#top'), hero = $('.hero'), enlacesNav = $$('.nav ul a');
+const solido = () => top.classList.toggle('solid', scrollY > Math.max(hero.offsetHeight - innerHeight, innerHeight * .75) - 40);
+addEventListener('scroll', solido, { passive: true }); solido();
+const marca = id => enlacesNav.forEach(a => a.setAttribute('aria-current', a.hash === `#${id}`));
+// cada seccion manda desde que su borde superior cruza la mitad de la pantalla; las intermedias heredan la anterior
+const zonas = { inicio: 'inicio', nosotros: 'nosotros', identidad: 'nosotros', servicios: 'servicios', proceso: 'servicios', proyectos: 'proyectos', experiencia: 'experiencia', maquinaria: 'experiencia', equipo: 'experiencia', cotizar: 'experiencia', contacto: 'contacto' };
+Object.entries(zonas).forEach(([id, z]) => { const el = $(`#${id}`); if (el) ScrollTrigger.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: s => s.isActive && marca(z) }); });
+marca('inicio');
 
-/* menu */
+/* ---------- menu de telefono: pantalla completa, cierra con boton, Escape o al elegir ---------- */
 const bur = $('.burger'), nav = $('#nav');
-const menu = o => { nav.classList.toggle('open', o); document.body.classList.toggle('lock', o); bur.setAttribute('aria-expanded', o); bur.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
-bur.onclick = () => menu(!nav.classList.contains('open')); nav.onclick = e => { const a = e.target.closest('a'); if (!a) return; menu(false); if (a.hash === '#nosotros') arma(); };
-addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); bur.focus(); } });
-const track = $('.serv .track'); $$('.slist button').forEach((b, i) => b.onclick = () => still || ir(track.getBoundingClientRect().top + scrollY + (track.offsetHeight - innerHeight) * (i + .7) / 4));
-$$('.btn').forEach(b => b.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || still) return; const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .16}px ${(e.clientY - r.top - r.height / 2) * .22}px`; }));
-$$('.btn').forEach(b => b.addEventListener('pointerleave', () => b.style.translate = ''));
+enlacesNav.forEach((a, i) => a.style.setProperty('--i', i));
+const menu = o => {
+  nav.classList.toggle('open', o); top.classList.toggle('menu', o); document.body.classList.toggle('lock', o); lenis?.[o ? 'stop' : 'start']();
+  bur.setAttribute('aria-expanded', o); bur.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+  if (o) enlacesNav[0].focus({ preventScroll: true });
+};
+bur.onclick = () => menu(!nav.classList.contains('open'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => {
+  if (!nav.classList.contains('open')) return;
+  if (e.key === 'Escape') { menu(false); bur.focus(); }
+  if (e.key === 'Tab') { const f = [bur, ...$$('a', nav)], i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+phone.addEventListener('change', () => menu(false));
 
-/* cotizador: en telefono la foto va junto a los controles que la cambian */
-const maq = $('.maq'), sitio = maq.parentElement, acomoda = () => phone.matches ? $('.rng').after(maq) : sitio.append(maq); acomoda(); phone.addEventListener('change', acomoda);
-const q = $('#q'), m2 = $('#m2'), tipos = $$('[name=tipo]');
-function compose() {
-  const raw = 20 * Math.pow(1000, m2.value / 100), st = raw < 200 ? 10 : raw < 1000 ? 50 : 500, v = Math.round(raw / st) * st, f = new FormData(q), n = f.get('nombre').trim(), c = f.get('ciudad').trim();
-  const sup = `${v.toLocaleString('es-MX')} m²`; $('#m2o').textContent = sup; m2.setAttribute('aria-valuetext', sup); maqueta(tipos.findIndex(t => t.checked), v, m2.value / 100);
-  const txt = `Hola, ${n ? `soy ${n} y ` : ''}quiero cotizar ${f.get('tipo')} de aproximadamente ${sup}${c ? ` en ${c}` : ''}.`;
-  $('#msg').textContent = txt; $('#send').href = `https://wa.me/522222060341?text=${encodeURIComponent(txt)}`;
+/* Lo que esta debajo de la portada se prepara cuando el navegador queda libre: la primera pantalla no espera. */
+function resto() {
+/* ---------- del plano a la obra: la hoja se levanta y deja ver la cimentacion ---------- */
+const po = $('.po-fotos');
+if (po && !still) {
+  const plano = $('.po-plano'), regla = $('.po-regla'), obra = $('.po-obra');
+  ScrollTrigger.create({
+    trigger: po, start: 'top 75%', end: 'bottom 35%', scrub: true,
+    onUpdate: s => { const p = clamp((s.progress - .12) / .7); plano.style.setProperty('--c', `${p * 100}%`); regla.style.setProperty('--c', `${p * 100}%`); regla.style.setProperty('--o', p > 0 && p < 1 ? 1 : 0); obra.style.setProperty('--s', 1.08 - s.progress * .08); }
+  });
 }
-q.addEventListener('input', compose); q.addEventListener('submit', e => { e.preventDefault(); $('#send').click(); }); compose();
+
+/* ---------- trayectoria: una marca por ano, de 2009 a hoy ---------- */
+const reg = $('.linea-reg');
+if (reg) {
+  const desde = 2009, n = hoy - desde;
+  for (let a = desde; a <= hoy; a++) { const s = document.createElement('span'); s.textContent = a; s.style.left = `${(a - desde) / n * 100}%`; if (a === desde || a === hoy || a % 5 === 0) s.className = 'mayor'; reg.append(s); }
+  const barra = document.createElement('i'); reg.append(barra);
+  if (!still) { barra.style.setProperty('--p', 0); ScrollTrigger.create({ trigger: reg, start: 'top 85%', end: 'top 35%', scrub: true, onUpdate: s => barra.style.setProperty('--p', s.progress) }); }
+}
+
+/* ---------- servicios: pestanas accesibles (flechas, Inicio, Fin) ---------- */
+const tabs = $$('.serv-tabs [role=tab]'), panels = $$('.sp');
+$$('.sp-list').forEach(l => $$('li', l).forEach((li, i) => li.style.setProperty('--i', i)));
+const elige = (i, foco) => {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  panels.forEach((p, n) => { p.hidden = n !== i; p.classList.toggle('on', n === i); });
+  if (foco) tabs[i].focus(); tabs[i].scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: still ? 'auto' : 'smooth' });
+};
+tabs.forEach((t, i) => { t.onclick = () => elige(i); t.onkeydown = e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); elige((i + k + tabs.length) % tabs.length, true); } if (e.key === 'Home') { e.preventDefault(); elige(0, true); } if (e.key === 'End') { e.preventDefault(); elige(tabs.length - 1, true); } }; });
+
+/* ---------- proceso: la etapa que cruza el centro cambia el marco (dibujo -> obra) ---------- */
+const etapas = $$('.proc-et li'), capas = $$('.pm-capa'), pmRegla = $('.pm-regla'), pmN = $('.pm-n'), pmT = $('.pm-t'), cota = $('.pm-cota path');
+let etapa = 0;
+const pon = i => {
+  if (i === etapa) return; const sube = i > etapa; etapas.forEach((e, n) => e.classList.toggle('on', n === i));
+  capas.forEach((c, n) => { c.classList.remove('antes'); c.classList.toggle('on', n === i); if (n === etapa && sube) c.classList.add('antes'); if (!sube && n < i) c.classList.add('antes'); });
+  if (sube && !still) { pmRegla.classList.remove('va'); void pmRegla.offsetWidth; pmRegla.classList.add('va'); }
+  etapa = i; pmN.textContent = String(i + 1).padStart(2, '0'); pmT.textContent = $('h3', etapas[i]).textContent;
+};
+etapas.forEach((e, i) => ScrollTrigger.create({ trigger: e, start: phone.matches ? 'top 75%' : 'top 55%', end: phone.matches ? 'bottom 75%' : 'bottom 55%', onToggle: s => s.isActive && pon(i) }));
+if (cota && !still) { cota.style.setProperty('--d', 1); ScrollTrigger.create({ trigger: '.proc', start: 'top 60%', once: true, onEnter: () => cota.style.setProperty('--d', 0) }); }
+
+/* ---------- maquinaria: en escritorio el carril avanza de lado con el desplazamiento; en telefono se desliza con el dedo ---------- */
+const maq = $('.maq'), track = $('.maq-track'), rail = $('.maq-rail');
+const horizontal = !still && !phone.matches && innerHeight > 560;
+raiz.classList.toggle('horizontal', horizontal);
+if (horizontal) {
+  let corre = 0;
+  const mide = () => { corre = Math.max(0, track.scrollWidth - innerWidth); maq.style.setProperty('--alto', `${innerHeight + corre}px`); };
+  mide(); addEventListener('resize', mide);
+  ScrollTrigger.create({ trigger: maq, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true, onRefresh: mide, onUpdate: s => { track.style.transform = `translate3d(${-s.progress * corre}px,0,0)`; } });
+  $$('.maq-b').forEach(b => b.onclick = () => { const paso = $('li', track).offsetWidth + 24, y = maq.offsetTop + clamp((scrollY - maq.offsetTop) + (+b.dataset.d) * paso, 0, corre); lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' }); });
+} else $$('.maq-b').forEach(b => b.onclick = () => rail.scrollBy({ left: (+b.dataset.d) * $('li', track).offsetWidth, behavior: still ? 'auto' : 'smooth' }));
+
+/* ---------- identidad: el aguila 3D se descarga solo cuando la seccion se acerca y el equipo puede ---------- */
+const tres = !still && !modesto && 'WebGL2RenderingContext' in window;
+raiz.classList.toggle('tres', tres);
+if (tres) {
+  const sec = $('.eagle');
+  new IntersectionObserver(async (e, obs) => {
+    if (!e[0].isIntersecting) return; obs.disconnect();
+    try {
+      const m = await import('./escenas.js'); if (!m.start()) throw 0; await m.aguila(); ScrollTrigger.refresh();
+      gsap.ticker.add((t, d) => m.render(t, Math.min(.05, (d || 16) / 1000)));
+      enlacesNav.find(a => a.hash === '#nosotros')?.addEventListener('click', () => m.arma());
+    } catch { raiz.classList.remove('tres'); ScrollTrigger.refresh(); }
+  }, { rootMargin: '150% 0px' }).observe(sec);
+}
+
+/* ---------- formulario de contacto: arma un correo o un WhatsApp, no envia nada por su cuenta ---------- */
+const msj = $('#msj');
+msj?.addEventListener('submit', e => {
+  e.preventDefault(); const via = e.submitter?.value || 'correo', d = Object.fromEntries(new FormData(msj)), err = {};
+  if ((d.nombre || '').trim().length < 2) err.nombre = 'Escribe tu nombre.';
+  const c = (d.contacto || '').trim(); if (!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) || c.replace(/\D/g, '').length >= 10)) err.contacto = 'Escribe un teléfono de 10 dígitos o un correo válido.';
+  if ((d.texto || '').trim().length < 10) err.texto = 'Escribe tu mensaje (al menos 10 caracteres).';
+  ['nombre', 'contacto', 'texto'].forEach(k => { $(`#em-${k}`).textContent = err[k] || ''; msj.elements[k].toggleAttribute('aria-invalid', !!err[k]); });
+  const primero = Object.keys(err)[0]; if (primero) { msj.elements[primero].focus(); return; }
+  const cuerpo = `Hola, soy ${d.nombre.trim()}.\n\n${d.texto.trim()}\n\nContacto: ${c}`;
+  const url = via === 'wa' ? `https://wa.me/${WA[0]}?text=${encodeURIComponent(cuerpo)}` : `mailto:direccion@constructoralasaguilas.com?subject=${encodeURIComponent(`Mensaje desde el sitio · ${d.nombre.trim()}`)}&body=${encodeURIComponent(cuerpo)}`;
+  via === 'wa' ? open(url, '_blank', 'noopener') : (location.href = url);
+  $('#msj-estado').textContent = via === 'wa' ? 'Abrimos WhatsApp con tu mensaje. Para que llegue, presiona Enviar en WhatsApp.' : 'Abrimos tu aplicación de correo con el mensaje listo. Para que llegue, envíalo desde ahí.';
+});
+
+/* ---------- aviso de privacidad ---------- */
+const aviso = $('#aviso');
+document.addEventListener('click', e => { if (e.target.closest('[data-aviso]')) { e.preventDefault(); aviso.showModal(); } });
+aviso.addEventListener('click', e => { if (e.target === aviso || e.target.closest('[data-cierra]')) aviso.close(); });
+
+/* ---------- datos que esperan confirmacion del cliente (src/datos.js) ---------- */
+const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = s; return e; };
+if (opiniones.length) { const s = $('#opiniones'); s.hidden = false; $('ul', s).append(...opiniones.map(o => { const li = document.createElement('li'); li.append(el('blockquote', '', o.texto), el('h3', '', o.nombre), el('p', '', o.perfil)); return li; })); }
+if (correoLive) { const p = document.createElement('p'), a = el('a', '', correoLive); a.href = `mailto:${correoLive}`; p.append(a); $('#correos').append(p); }
+
+/* ---------- botones: leve atraccion al cursor ---------- */
+if (fino && !still) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .12}px ${(e.clientY - r.top - r.height / 2) * .18}px`; }); b.addEventListener('pointerleave', () => { b.style.translate = ''; }); });
+
+proyectos(); cotizador(); ScrollTrigger.refresh();
+}
+
+/* ---------- arranque ---------- */
+portada();
+const libre = window.requestIdleCallback || (f => setTimeout(f, 200));
+libre(resto, { timeout: 1800 });
+carga().then(() => { ScrollTrigger.refresh(); if (location.hash && $(location.hash)) ir(location.hash); });
+addEventListener('load', () => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => ScrollTrigger.refresh());

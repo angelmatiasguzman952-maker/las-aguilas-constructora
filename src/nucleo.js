@@ -1,11 +1,7 @@
 import * as T from 'three';
 export { T };
-export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-export const soft = x => { x = clamp(x); return x * x * (3 - 2 * x); };
-export const seg = (p, a, b) => clamp((p - a) / (b - a));
-export const lerp = (a, b, t) => a + (b - a) * t;
-export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const phone = matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
+import { clamp, soft, seg, lerp, still, phone, pinned } from './base.js';
+export { clamp, soft, seg, lerp, still, phone, pinned };
 export const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 
@@ -41,4 +37,3 @@ export function render(t, dt) {
   if (dt > .03) { if (++slow > 45 && cap > .8) { cap *= .8; slow = 0; } } else slow = Math.max(0, slow - .5);
 }
 export const compila = () => gl.compileAsync(v.s, v.cam).catch(() => { });
-export const pinned = el => { if (still) return 1; const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };

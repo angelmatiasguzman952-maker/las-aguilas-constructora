@@ -50,3 +50,4 @@ export function aguila() {
   };
   return compila();
 }
+export { start, render } from './nucleo.js';
