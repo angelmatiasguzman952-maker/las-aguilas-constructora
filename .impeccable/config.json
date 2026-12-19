@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-19T03:41:53.725Z",
+        "reason": "Named in the user's brief: 'Space Grotesk, Manrope o equivalente para encabezados'"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-19T03:41:54.770Z",
+        "reason": "Named in the user's brief: 'Inter o equivalente para textos'"
+      }
+    ]
+  }
+}
